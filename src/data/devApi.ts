@@ -7,6 +7,7 @@
 import { processSubmission, type SubmissionStore } from '@shared/submit';
 import { formatRequestId } from '@shared/forms';
 import { statusUpdateEmail, type EmailContent } from '@shared/email';
+import { requestLookupCode, verifyLookupCode, type LookupStore } from '@shared/lookup';
 import type { AdminUser, EmailLog, Row, StudentRequest, TableName, Tables } from '@/lib/types';
 import { localParts } from '@/lib/time';
 import { buildSeed } from './seed';
@@ -111,9 +112,56 @@ function devSendEmail(db: DB, to: string, content: EmailContent, requestId: stri
   return log;
 }
 
+// One-time lookup codes live only in memory in dev mode (never in localStorage).
+const devLookupCodes: { id: string; student_code: string; email: string; code_hash: string; expires_at: string; attempts: number; used_at: string | null; created_at: string }[] = [];
+
+function devLookupStore(): LookupStore {
+  const db = load();
+  const mine = (code: string) => db.student_requests.filter((r) => (r.student_code ?? '').toUpperCase() === code);
+  return {
+    contactFor: async (code) => {
+      const r = mine(code).find((x) => x.email);
+      return r ? { email: r.email!, name: r.student_name } : null;
+    },
+    countCodesSince: async (code, since) => devLookupCodes.filter((c) => c.student_code === code && c.created_at >= since).length,
+    saveCode: async (row) => { devLookupCodes.unshift({ ...row, id: uuid(), attempts: 0, used_at: null, created_at: nowIso() }); },
+    latestCode: async (code) => devLookupCodes.find((c) => c.student_code === code) ?? null,
+    updateCode: async (id, patch) => { Object.assign(devLookupCodes.find((c) => c.id === id) ?? {}, patch); },
+    overview: async (code) => {
+      const reqs = mine(code);
+      return {
+        student_code: code,
+        student_name: reqs[0]?.student_name ?? null,
+        requests: reqs.map((r) => {
+          const f = db.forms.find((x) => x.id === r.form_id);
+          return {
+            public_id: r.public_id, kind: r.kind, status: r.status, created_at: r.created_at, updated_at: r.updated_at,
+            form_title_mn: f?.title_mn ?? '', form_title_en: f?.title_en ?? null,
+            history: db.request_status_history.filter((h) => h.request_id === r.id).sort((a, b) => a.created_at.localeCompare(b.created_at)).map((h) => ({ to_status: h.to_status, created_at: h.created_at })),
+          };
+        }),
+      };
+    },
+    sendEmail: async (to, content) => {
+      // the code itself is not kept in the log
+      devSendEmail(db, to, { subject: content.subject.replace(/\d{6}/, '••••••'), html: '<p>One-time code email (code not stored)</p>' }, null, 'student_lookup_code');
+      save(db);
+      return 'not_sent_dev_mode';
+    },
+  };
+}
+
 export function createDevApi(): DataApi {
   return {
     mode: 'dev',
+
+    async requestStudentCode(studentCode) {
+      // Dev mode cannot send email, so the code is shown on screen (clearly labelled as dev mode)
+      return delay(await requestLookupCode(devLookupStore(), studentCode, new Date(), { revealCode: true }));
+    },
+    async verifyStudentCode(studentCode, code) {
+      return delay(await verifyLookupCode(devLookupStore(), studentCode, code));
+    },
 
     async listPublic<T extends PublicTable>(table: T): Promise<PublicRow<T>[]> {
       const db = load();

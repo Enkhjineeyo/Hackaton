@@ -1,4 +1,5 @@
 import type { SubmissionValues } from '@shared/forms';
+import type { RequestCodeResult, VerifyResult } from '@shared/lookup';
 import type { AdminUser, EmailLog, Row, StudentRequest, TableName } from '@/lib/types';
 
 export type Mode = 'supabase' | 'dev';
@@ -40,6 +41,9 @@ export interface DataApi {
   // kiosk (anonymous) reads — the backend only returns public rows
   listPublic<T extends PublicTable>(table: T): Promise<PublicRow<T>[]>;
   submit(input: SubmitInput): Promise<SubmitResult>;
+  /** "My information": email a one-time code to the student, then exchange it for their own requests */
+  requestStudentCode(studentCode: string): Promise<RequestCodeResult>;
+  verifyStudentCode(studentCode: string, code: string): Promise<VerifyResult>;
   fileUrl(file: Row<'media_files'>): string | null;
 
   // admin

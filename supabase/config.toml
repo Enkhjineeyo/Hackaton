@@ -6,3 +6,6 @@ verify_jwt = false   # public kiosk endpoint (anon); protected by server-side va
 
 [functions.admin-email]
 verify_jwt = true
+
+[functions.student-lookup]
+verify_jwt = false   # public kiosk endpoint; data only after an emailed one-time code

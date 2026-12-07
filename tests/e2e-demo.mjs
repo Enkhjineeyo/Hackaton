@@ -141,6 +141,24 @@ await admin.getByText('new →').waitFor();
 await adminShot('admin-request');
 step('12-13. Admin sees request and changes status (history recorded)');
 
+// My information: student ID -> one-time code -> own requests with status history
+await page.bringToFront();
+await page.goto(BASE + '/');
+await tap('Миний мэдээлэл');
+await page.locator('#me-student-code').fill('b231940001');
+await tap('Код авах');
+await page.locator('#me-code').waitFor();
+const devCode = (await page.locator('.font-mono.text-2xl').innerText()).trim();
+await page.locator('#me-code').fill(devCode);
+await tap('Харах');
+await page.getByText(id1).waitFor();
+await page.getByText('Хянагдаж байна').first().waitFor();
+await shot('my-information');
+await tap('Гарах');
+await page.locator('#me-student-code').waitFor();
+if (await page.getByText(id1).count()) throw new Error('student data still visible after sign out');
+step('My information: code check, own requests + status history, sign out clears data');
+
 // 14-15 create form
 await admin.getByRole('link', { name: 'Форм бүтээгч' }).click();
 await admin.getByRole('button', { name: 'Шинэ форм' }).click();
@@ -158,7 +176,7 @@ await admin.getByText('seminar-registration').waitFor();
 step('14. Admin created and published a form');
 
 await page.bringToFront();
-await page.reload();
+await page.goto(BASE + '/');
 await page.getByText('Семинарын бүртгэл').first().waitFor();
 await shot('kiosk-new-form');
 step('15. New form appears on kiosk home');

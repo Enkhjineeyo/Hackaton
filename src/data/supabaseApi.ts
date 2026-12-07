@@ -1,6 +1,7 @@
 import { createClient, FunctionsHttpError } from '@supabase/supabase-js';
 import type { AdminUser, EmailLog, Row, TableName } from '@/lib/types';
 import { SubmitError, type DataApi, type PublicRow, type PublicTable, type SubmitInput, type SubmitResult } from './api';
+import type { RequestCodeResult, VerifyResult } from '@shared/lookup';
 
 const ORDER: Partial<Record<string, { col: string; asc: boolean }>> = {
   announcements: { col: 'publish_at', asc: false },
@@ -15,6 +16,17 @@ export function createSupabaseApi(url: string, anonKey: string): DataApi {
   // Only the PUBLIC anon key is used in the browser. RLS enforces what it can do.
   // Admin sessions live in sessionStorage so they end when the browser closes.
   const sb = createClient(url, anonKey, { auth: { storage: sessionStorage, persistSession: true } });
+
+  /** student-lookup answers 4xx with a JSON body ({ ok:false, error }) that the kiosk shows to the student */
+  async function lookupCall(body: Record<string, string>): Promise<unknown> {
+    const { data, error } = await sb.functions.invoke('student-lookup', { body });
+    if (!error) return data;
+    if (error instanceof FunctionsHttpError) {
+      const b = await error.context.json().catch(() => null);
+      if (b && b.ok === false && b.error !== 'server') return b;
+    }
+    throw new Error('network');
+  }
 
   async function check<T>(p: PromiseLike<{ data: T | null; error: { message: string } | null }>): Promise<T> {
     const { data, error } = await p;
@@ -60,6 +72,13 @@ export function createSupabaseApi(url: string, anonKey: string): DataApi {
         throw new SubmitError('network');
       }
       return data as SubmitResult;
+    },
+
+    async requestStudentCode(studentCode) {
+      return lookupCall({ action: 'request', studentCode }) as Promise<RequestCodeResult>;
+    },
+    async verifyStudentCode(studentCode, code) {
+      return lookupCall({ action: 'verify', studentCode, code }) as Promise<VerifyResult>;
     },
 
     fileUrl(file) {

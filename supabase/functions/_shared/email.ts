@@ -98,3 +98,15 @@ export function statusUpdateEmail(p: { publicId: string; status: string; message
 ${p.message ? `<p style="background:#f8fafc;padding:12px;border-radius:8px;white-space:pre-wrap">${esc(p.message)}</p>` : ''}`),
   };
 }
+
+export function lookupCodeEmail(p: { code: string; name: string | null; minutes: number }): EmailContent {
+  return {
+    subject: `[ISMD] Баталгаажуулах код / Verification code: ${p.code}`,
+    html: layout(`<p>Сайн байна уу${p.name ? ', ' + esc(p.name) : ''},</p>
+<p>ISMD Connect киоск дээр өөрийн мэдээллийг харах код:</p>
+<p style="font-size:32px;font-weight:bold;letter-spacing:8px;background:#f1f5f9;padding:16px;text-align:center;border-radius:8px">${esc(p.code)}</p>
+<p>Код ${p.minutes} минутын турш хүчинтэй. Хэрэв та өөрөө хүсээгүй бол энэ имэйлийг үл тоомсорлоно уу.</p>
+<hr style="border:none;border-top:1px solid #e2e8f0">
+<p>Your code to view your information on the ISMD Connect kiosk is <b>${esc(p.code)}</b>. It is valid for ${p.minutes} minutes. If you did not request it, ignore this email.</p>`),
+  };
+}

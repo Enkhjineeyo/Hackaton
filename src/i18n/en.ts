@@ -49,6 +49,18 @@ const en: Dict = {
   requests: { title: 'Requests & Services', subtitle: 'No account needed. Just enter your name, student ID and email.' },
   search: { title: 'Search', hint: 'Teachers, courses, rooms, announcements, opportunities, forms…', instructors: 'Instructors', courses: 'Courses', classrooms: 'Classrooms', announcements: 'Announcements', opportunities: 'Opportunities', forms: 'Forms', department: 'Department' },
   idle: { title: 'Are you still there?', body: 'Due to inactivity, your information will be cleared and the kiosk will return home in {{count}} seconds.', continue: 'Continue', reset: 'Finish now' },
+  me: {
+    title: 'My information', tile: 'My information', tileSub: 'Track your requests',
+    intro: 'Enter your student ID. We will send a 6-digit code to the email you used in your requests.',
+    studentCode: 'Student ID', sendCode: 'Get code', enterCode: '6-digit code from your email', verify: 'View',
+    codeSentTo: 'We sent a code to {{email}}.', codeSentGeneric: 'If requests are registered under this ID, a code is sent to that email.',
+    devCode: 'DEV mode: email not sent. Test code:', emailNotConfigured: 'Email service is not configured, so no code was sent. Please contact the department.',
+    deliveryFailed: 'Could not send the code. Please try again shortly.',
+    wrong_code: 'The code is incorrect.', expired: 'The code has expired. Request a new one.', too_many_attempts: 'Too many wrong attempts. Request a new code.',
+    rate_limited: 'Too many codes requested. Try again in 15 minutes.', invalid_code_format: 'The student ID or code format is invalid.',
+    newCode: 'Get a new code', myRequests: 'My requests', noRequests: 'No requests were submitted with this ID.', submitted: 'Submitted', updated: 'Updated',
+    logout: 'Sign out', privacy: 'Nothing is stored on this kiosk. Tap "Sign out" when done; it also signs out automatically when idle.',
+  },
   keyboard: { space: 'Space', done: 'Done', lang: 'МН', num: '123', abc: 'ABC' },
 };
 export default en;

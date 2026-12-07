@@ -24,6 +24,8 @@ Deno.serve(async (req) => {
     const { data: log } = await db.from('email_logs').select('*').eq('id', body.logId).single();
     if (!log) return json({ error: 'not_found' }, 404);
     if (log.status === 'sent') return json({ error: 'already_sent' }, 409);
+    // one-time codes are not stored, so they cannot be re-sent; the student simply asks for a new code
+    if (log.template === 'student_lookup_code') return json({ error: 'not_retryable' }, 409);
     await sendAndLog(db, log.to_email, { subject: log.subject, html: log.html }, log.request_id, log.template, log.id);
     const { data } = await db.from('email_logs').select('*').eq('id', log.id).single();
     return json(data);

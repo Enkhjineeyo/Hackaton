@@ -59,6 +59,12 @@ try { await as('anon', null, `insert into public.student_requests (public_id, fo
 assert(blocked, 'anon cannot insert requests directly');
 assert((await as('anon', null, `select * from public.announcements where status <> 'published'`)).length === 0 && (await as('anon', null, `select * from public.announcements`)).length === 6, 'anon sees only published announcements');
 assert((await as('anon', null, `select * from public.instructors`)).length === 0, 'anon cannot read raw instructors table');
+await db.exec(`reset role; insert into public.student_lookup_codes (student_code, email, code_hash, expires_at) values ('B231940001', 's@example.com', 'h', now() + interval '10 minutes')`);
+for (const role of ['anon', 'authenticated']) {
+  let hidden = false;
+  try { hidden = (await as(role, null, 'select * from public.student_lookup_codes')).length === 0; } catch { hidden = true; }
+  assert(hidden, `${role} cannot read one-time lookup codes`);
+}
 await db.exec(`update public.instructors set email = 'private@example.com', email_public = false where full_name_mn = 'Ш.Ганболд'`);
 const pub = await as('anon', null, `select email, email_public from public.instructors_public`);
 assert(pub.length === 10 && pub.every((r: any) => r.email_public || r.email === null), 'public view hides non-approved emails');

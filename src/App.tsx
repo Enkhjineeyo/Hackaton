@@ -9,6 +9,7 @@ import AnnouncementsPage, { AnnouncementDetailPage } from '@/kiosk/Announcements
 import OpportunitiesPage, { OpportunityDetailPage } from '@/kiosk/OpportunitiesPage';
 import FormsPage, { FormPage, RequestsPage } from '@/kiosk/FormsPage';
 import DepartmentPage, { ContactPage } from '@/kiosk/DepartmentPage';
+import MyInfoPage from './kiosk/MyInfoPage';
 import SearchPage from '@/kiosk/SearchPage';
 
 // Admin is code-split: the kiosk never downloads admin code.
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="requests" element={<RequestsPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="search" element={<SearchPage />} />
+          <Route path="me" element={<MyInfoPage />} />
           <Route path="*" element={<HomePage />} />
         </Route>
       </Routes>

@@ -46,6 +46,7 @@
 - Хүсэлтийн төлөвийн түүх, админ үйлдэл бүр DB trigger-ээр `request_status_history`, `audit_logs`-д бичигдэнэ.
 - Киоск дээр хувийн мэдээлэл localStorage-д хадгалагдахгүй; идэвхгүй 60 сек-д анхааруулга, 90 сек-д бүх формын төлөв, хэл, фокус цэвэрлэгдэж нүүр рүү буцна (админ тохируулна).
 - CSV экспорт нь Excel formula injection-оос хамгаалагдсан.
+- **Миний мэдээлэл:** оюутны код нууц биш тул дангаараа мэдээлэл нээхгүй. `student-lookup` Edge Function нь оюутны өөрийн хүсэлтэд ашигласан и-мэйл рүү 6 оронтой нэг удаагийн код илгээнэ (10 минут хүчинтэй, 5 буруу оролдлого, 15 минутад 3 код). Кодын зөвхөн hash хадгалагдана, `email_logs`-д ч код бичигдэхгүй. Мэдэгдэггүй оюутны кодод ижил хариу өгнө (хэн хүсэлт илгээснийг тандах боломжгүй). Харуулах зүйл: хүсэлтийн дугаар, төрөл, төлөв, төлөвийн түүх; формын хариулт, админы тэмдэглэл харагдахгүй.
 
 ---
 
@@ -101,6 +102,7 @@ psql "$DATABASE_URL" -f supabase/seed.sql   # эсвэл SQL Editor-т хуул�
 supabase secrets set RESEND_API_KEY=... EMAIL_FROM="ISMD Connect <noreply@...>" ADMIN_NOTIFY_EMAIL=... PUBLIC_SITE_URL=https://...
 supabase functions deploy submit-request --no-verify-jwt
 supabase functions deploy admin-email
+supabase functions deploy student-lookup --no-verify-jwt
 ```
 
 **Эхний Super Admin үүсгэх:** Supabase → Authentication → Users → *Invite user*. Дараа нь SQL Editor-т:

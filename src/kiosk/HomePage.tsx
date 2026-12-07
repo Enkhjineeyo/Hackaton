@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Building2, ChevronRight, ClipboardList, DoorOpen, GraduationCap, MapPin, Megaphone, Search, Send, Sparkles } from 'lucide-react';
+import { Building2, ChevronRight, ClipboardList, DoorOpen, GraduationCap, MapPin, Megaphone, Search, Send, Sparkles, UserRound } from 'lucide-react';
 import { useLang, pick } from '@/i18n';
 import { usePublic } from '@/data/hooks';
 import { cn } from '@/components/ui';
@@ -57,7 +57,15 @@ export default function HomePage() {
         <Search className="size-7 text-white/80" /> {t('home.searchPlaceholder')}
       </button>
 
-      <div className="grid grid-cols-2 gap-4 landscape:grid-cols-4">
+      <button onClick={() => navigate('/me')} className="press flex h-[112px] items-center gap-5 rounded-[28px] bg-white px-6 text-left text-[#0f3f86]">
+        <div className="grid size-[68px] shrink-0 place-items-center rounded-[20px] bg-[#e8f0fb]">
+          <UserRound className="size-9" strokeWidth={1.8} />
+        </div>
+        <div className="flex-1 text-[26px] font-semibold leading-tight">{t('me.tile')}</div>
+        <ChevronRight className="size-8 text-slate-400" />
+      </button>
+
+      <div className="grid grid-cols-2 gap-4">
         {SERVICES.map(({ key, to, icon: Icon }) => (
           <button key={key} onClick={() => navigate(to)} className="press glass-strong flex h-[132px] items-center gap-5 rounded-[28px] px-6 text-left">
             <div className="grid size-[72px] shrink-0 place-items-center rounded-[20px] bg-white">

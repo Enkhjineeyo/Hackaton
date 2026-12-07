@@ -33,6 +33,8 @@ export async function sendAndLog(
   requestId: string | null,
   template: string,
   existingLogId?: string,
+  /** What to keep in email_logs instead of the sent HTML (e.g. to avoid storing one-time codes) */
+  logged?: { subject: string; html: string },
 ): Promise<{ status: DeliveryStatus; logId: string }> {
   const key = Deno.env.get('RESEND_API_KEY');
   const from = Deno.env.get('EMAIL_FROM') ?? 'ISMD Connect <onboarding@resend.dev>';
@@ -68,7 +70,7 @@ export async function sendAndLog(
   }
   const { data } = await db
     .from('email_logs')
-    .insert({ request_id: requestId, to_email: to, template, subject: content.subject, html: content.html, status, provider_id: providerId, error, attempts: 1 })
+    .insert({ request_id: requestId, to_email: to, template, subject: (logged ?? content).subject, html: (logged ?? content).html, status, provider_id: providerId, error, attempts: 1 })
     .select('id')
     .single();
   return { status, logId: data?.id };
