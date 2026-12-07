@@ -82,7 +82,7 @@ export function OnScreenKeyboard() {
   };
   const backspace = () => write(target, (v, s, e) => (s !== e ? [v.slice(0, s) + v.slice(e), s] : [v.slice(0, Math.max(0, s - 1)) + v.slice(s), Math.max(0, s - 1)]));
   const keep = (e: React.PointerEvent | React.MouseEvent) => e.preventDefault(); // don't steal focus
-  const key = 'press h-16 min-w-16 flex-1 rounded-xl bg-white text-2xl font-semibold text-navy-900 shadow ring-1 ring-slate-300 active:bg-cyan-100';
+  const key = 'press h-16 min-w-16 flex-1 rounded-xl bg-white text-2xl font-semibold text-slate-900 shadow ring-1 ring-slate-300 active:bg-cyan-100';
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-300 bg-slate-200/95 p-3 shadow-2xl backdrop-blur" onPointerDown={keep} onMouseDown={keep}>

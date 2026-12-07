@@ -12,7 +12,7 @@ export function Avatar({ ins, size = 'size-20' }: { ins: Instructor; size?: stri
   return ins.photo_url ? (
     <img src={ins.photo_url} alt="" className={`${size} rounded-2xl object-cover`} />
   ) : (
-    <div className={`${size} grid shrink-0 place-items-center rounded-2xl bg-navy-800 text-3xl font-bold text-accent`}>{initials}</div>
+    <div className={`${size} grid shrink-0 place-items-center rounded-2xl bg-[#e8f0fb] text-3xl font-semibold text-[#0f3f86]`}>{initials}</div>
   );
 }
 
@@ -58,10 +58,10 @@ export default function TeachersPage() {
           {instructors.isError ? <ErrorState onRetry={() => instructors.refetch()} /> : instructors.isLoading ? <Spinner /> : filtered.length === 0 ? <Empty text={t('common.noResults')} /> : (
             <div className="grid grid-cols-3 gap-4">
               {filtered.map((i) => (
-                <button key={i.id} onClick={() => navigate(`/teachers/${i.id}`)} className="press flex items-center gap-4 rounded-2xl bg-white p-5 text-left shadow-sm ring-1 ring-slate-200">
+                <button key={i.id} onClick={() => navigate(`/teachers/${i.id}`)} className="press flex items-center gap-4 rounded-[28px] bg-white p-5 text-left shadow-lg shadow-black/10">
                   <Avatar ins={i} />
                   <div className="min-w-0">
-                    <Bi row={i} field="full_name" className="block text-xl font-bold text-navy-900" />
+                    <Bi row={i} field="full_name" className="block text-xl font-semibold text-slate-900" />
                     <Bi row={i} field="title" className="block text-slate-600" />
                     {i.specialization_mn && <Badge tone="cyan" className="mt-2">{pick(i, 'specialization', lang).text}</Badge>}
                   </div>
@@ -83,7 +83,7 @@ export default function TeachersPage() {
                     {c.level && <Badge>{c.level}</Badge>}
                     {c.semester && <Badge>{c.semester}</Badge>}
                   </div>
-                  <Bi row={c} field="name" as="h3" className="mt-2 text-xl font-bold text-navy-900" />
+                  <Bi row={c} field="name" as="h3" className="mt-2 text-xl font-semibold text-slate-900" />
                   <Bi row={c} field="description" as="p" className="mt-1 text-slate-600" />
                   {ins && (
                     <button onClick={() => navigate(`/teachers/${ins.id}`)} className="mt-3 flex items-center gap-2 font-semibold text-accent-dark">
@@ -117,7 +117,7 @@ export function TeacherDetailPage() {
     <div className="fade-in grid grid-cols-3 gap-6">
       <Card className="p-8">
         <Avatar ins={ins} size="size-40" />
-        <Bi row={ins} field="full_name" as="h1" className="mt-5 text-3xl font-bold text-navy-900" />
+        <Bi row={ins} field="full_name" as="h1" className="mt-5 text-3xl font-semibold text-slate-900" />
         <Bi row={ins} field="title" as="p" className="text-lg text-slate-600" />
         <div className="mt-6 space-y-3 text-lg">
           {ins.office && <div className="flex items-center gap-3"><MapPin className="size-6 text-accent" /> {ins.office}</div>}
@@ -138,18 +138,18 @@ export function TeacherDetailPage() {
       <div className="col-span-2 space-y-5">
         {ins.bio_mn && (
           <Card className="p-6">
-            <h2 className="mb-2 text-xl font-bold text-navy-900">{t('teachers.bio')}</h2>
+            <h2 className="mb-2 text-xl font-semibold text-slate-900">{t('teachers.bio')}</h2>
             <Bi row={ins} field="bio" as="p" className="text-lg leading-relaxed text-slate-700" />
           </Card>
         )}
         {ins.research_mn && (
           <Card className="p-6">
-            <h2 className="mb-2 text-xl font-bold text-navy-900">{t('teachers.research')}</h2>
+            <h2 className="mb-2 text-xl font-semibold text-slate-900">{t('teachers.research')}</h2>
             <Bi row={ins} field="research" as="p" className="text-lg text-slate-700" />
           </Card>
         )}
         <Card className="p-6">
-          <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-navy-900"><BookOpen className="size-6 text-accent" /> {t('teachers.courses')}</h2>
+          <h2 className="mb-3 flex items-center gap-2 text-xl font-semibold text-slate-900"><BookOpen className="size-6 text-accent" /> {t('teachers.courses')}</h2>
           {taught.length === 0 ? <p className="text-slate-500">—</p> : (
             <div className="grid grid-cols-2 gap-3">
               {taught.map((c) => (

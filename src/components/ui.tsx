@@ -10,7 +10,7 @@ type Variant = 'primary' | 'accent' | 'outline' | 'ghost' | 'danger';
 type Size = 'sm' | 'md' | 'lg' | 'xl';
 const variants: Record<Variant, string> = {
   primary: 'bg-navy-900 text-white active:bg-navy-800 hover:bg-navy-800',
-  accent: 'bg-accent text-navy-950 active:bg-accent-dark hover:bg-accent-dark',
+  accent: 'bg-accent text-white active:bg-accent-dark hover:bg-accent-dark',
   outline: 'border-2 border-slate-300 bg-white text-navy-900 active:bg-slate-100 hover:bg-slate-50',
   ghost: 'text-navy-900 active:bg-slate-200 hover:bg-slate-100',
   danger: 'bg-red-600 text-white active:bg-red-700 hover:bg-red-700',
@@ -18,8 +18,8 @@ const variants: Record<Variant, string> = {
 const sizes: Record<Size, string> = {
   sm: 'h-9 px-3 text-sm rounded-lg gap-1.5',
   md: 'h-11 px-4 text-base rounded-xl gap-2',
-  lg: 'h-14 px-6 text-lg rounded-2xl gap-2.5',
-  xl: 'h-20 px-8 text-2xl rounded-2xl gap-3',
+  lg: 'h-14 px-6 text-lg rounded-full gap-2.5',
+  xl: 'h-20 px-8 text-2xl rounded-full gap-3',
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: Size }>(
@@ -27,14 +27,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
     <button
       ref={ref}
       type={type}
-      className={cn('press inline-flex select-none items-center justify-center font-semibold disabled:opacity-50 disabled:pointer-events-none', variants[variant], sizes[size], className)}
+      className={cn('press inline-flex select-none items-center justify-center font-medium disabled:opacity-50 disabled:pointer-events-none', variants[variant], sizes[size], className)}
       {...p}
     />
   ),
 );
 
 export function Card({ className, ...p }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('rounded-2xl bg-white shadow-sm ring-1 ring-slate-200', className)} {...p} />;
+  return <div className={cn('rounded-2xl bg-white text-slate-900 shadow-sm ring-1 ring-slate-200', className)} {...p} />;
 }
 
 export function Badge({ className, tone = 'slate', ...p }: React.HTMLAttributes<HTMLSpanElement> & { tone?: 'slate' | 'green' | 'amber' | 'red' | 'cyan' | 'navy' | 'violet' }) {
@@ -45,7 +45,7 @@ export function Badge({ className, tone = 'slate', ...p }: React.HTMLAttributes<
   return <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm font-semibold', tones[tone], className)} {...p} />;
 }
 
-const field = 'w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg outline-none focus:border-accent focus:ring-4 focus:ring-cyan-100 aria-[invalid=true]:border-red-500';
+const field = 'w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-lg outline-none focus:border-accent focus:ring-4 focus:ring-blue-100 aria-[invalid=true]:border-red-500';
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => (
   <input ref={ref} className={cn(field, 'h-14', className)} {...p} />
 ));
@@ -59,7 +59,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
 export function Spinner({ label }: { label?: string }) {
   const { t } = useLang();
   return (
-    <div className="flex items-center justify-center gap-3 p-10 text-lg text-slate-500">
+    <div className="flex items-center justify-center gap-3 p-10 text-lg opacity-70">
       <Loader2 className="size-7 animate-spin text-accent" /> {label ?? t('common.loading')}
     </div>
   );
@@ -67,8 +67,8 @@ export function Spinner({ label }: { label?: string }) {
 
 export function Empty({ text, icon }: { text: string; icon?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 p-12 text-center text-lg text-slate-500">
-      {icon ?? <Inbox className="size-12 text-slate-300" />}
+    <div className="flex flex-col items-center justify-center gap-3 p-12 text-center text-lg opacity-70">
+      {icon ?? <Inbox className="size-12 opacity-50" />}
       {text}
     </div>
   );
@@ -79,7 +79,7 @@ export function ErrorState({ onRetry, message }: { onRetry?: () => void; message
   return (
     <div className="flex flex-col items-center justify-center gap-4 p-10 text-center">
       <AlertTriangle className="size-12 text-amber-500" />
-      <p className="text-lg text-slate-600">{message ?? t('common.networkError')}</p>
+      <p className="text-lg opacity-80">{message ?? t('common.networkError')}</p>
       {onRetry && (
         <Button variant="outline" size="lg" onClick={onRetry}>
           <RefreshCw className="size-5" /> {t('common.retry')}

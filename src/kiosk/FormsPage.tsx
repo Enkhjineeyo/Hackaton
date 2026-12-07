@@ -24,11 +24,10 @@ function FormGrid({ forms }: { forms: Form[] }) {
   return (
     <div className="grid grid-cols-3 gap-4">
       {forms.map((f) => (
-        <button key={f.id} onClick={() => navigate(`/forms/${f.slug}`)} className="press flex h-56 flex-col justify-between rounded-3xl bg-white p-6 text-left shadow-sm ring-1 ring-slate-200">
-          <FormIcon name={f.icon} className="size-14 text-accent" />
+        <button key={f.id} onClick={() => navigate(`/forms/${f.slug}`)} className="press flex h-56 flex-col justify-between rounded-[28px] bg-white p-6 text-left shadow-lg shadow-black/10">
+          <div className="grid size-16 place-items-center rounded-2xl bg-[#e8f0fb]"><FormIcon name={f.icon} className="size-8 text-[#0f3f86]" /></div>
           <div>
-            <Bi row={f} field="title" as="h3" className="text-2xl font-bold text-navy-900" />
-            <Bi row={f} field="description" as="p" className="mt-1 text-slate-500" />
+            <Bi row={f} field="title" as="h3" className="text-2xl font-semibold text-slate-900" />
             {f.closes_at && <p className="mt-1 text-sm font-semibold text-amber-700">{t('form.deadline')}: {formatDateTime(f.closes_at, lang)}</p>}
           </div>
         </button>
@@ -55,7 +54,7 @@ export function RequestsPage() {
   const forms = (q.data ?? []).filter((f) => f.kind !== 'custom').sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
   return (
     <div className="fade-in">
-      <PageTitle icon={<Send className="size-9" />} title={t('requests.title')} subtitle={t('requests.subtitle')} />
+      <PageTitle icon={<Send className="size-9" />} title={t('requests.title')} />
       {q.isError ? <ErrorState onRetry={() => q.refetch()} /> : q.isLoading ? <Spinner /> : <FormGrid forms={forms} />}
     </div>
   );
@@ -97,11 +96,11 @@ export function FormPage() {
     return (
       <Card className="fade-in mx-auto mt-6 max-w-3xl p-12 text-center">
         <CheckCircle2 className="mx-auto size-24 text-emerald-500" />
-        <h1 className="mt-4 text-4xl font-bold text-navy-900">{t('form.successTitle')}</h1>
+        <h1 className="mt-4 text-4xl font-semibold text-slate-900">{t('form.successTitle')}</h1>
         {custom && <p className="mt-3 text-xl text-slate-600">{custom}</p>}
         <div className="mx-auto mt-8 w-fit rounded-2xl bg-navy-900 px-10 py-6 text-white">
           <div className="text-lg text-cyan-100/80">{t('form.requestId')}</div>
-          <div className="text-5xl font-black tracking-wider">{result.publicId}</div>
+          <div className="text-5xl font-semibold tracking-wider">{result.publicId}</div>
         </div>
         <p className="mt-3 text-slate-500">{t('form.writeDown')}</p>
         {emailMsg && (
@@ -135,10 +134,9 @@ export function FormPage() {
   return (
     <div className="fade-in mx-auto max-w-4xl">
       <div className="mb-6 flex items-center gap-4">
-        <div className="grid size-16 place-items-center rounded-2xl bg-navy-900"><FormIcon name={form.icon} className="size-9 text-accent" /></div>
+        <div className="glass-strong grid size-16 place-items-center rounded-2xl"><FormIcon name={form.icon} className="size-9 text-white" /></div>
         <div>
-          <Bi row={form} field="title" as="h1" className="text-4xl font-bold text-navy-900" />
-          <Bi row={form} field="description" as="p" className="text-lg text-slate-500" />
+          <Bi row={form} field="title" as="h1" className="text-[40px] font-semibold tracking-tight text-white" />
         </div>
       </div>
       <Card className="p-8">

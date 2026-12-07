@@ -1,17 +1,42 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-navy-950: #061226;
-  --color-navy-900: #0b1f3a;
-  --color-navy-800: #132c52;
-  --color-navy-700: #1d3d6e;
-  --color-accent: #06b6d4;
-  --color-accent-dark: #0891b2;
-  --font-sans: 'Inter', 'Segoe UI', 'Roboto', system-ui, sans-serif;
+  --color-navy-950: #061a3d;
+  --color-navy-900: #0c2f66;
+  --color-navy-800: #134080;
+  --color-navy-700: #1a52a0;
+  --color-accent: #2f80ed;
+  --color-accent-dark: #1a64c2;
+  --font-sans: 'Inter Variable', 'Inter', 'Segoe UI', 'Roboto', system-ui, sans-serif;
+  --color-sky-glass: #1e63c4;
 }
 
 html, body, #root { height: 100%; }
 body { @apply bg-slate-100 text-slate-900 antialiased; }
+
+/* Kiosk visual identity: calm blue backdrop with frosted-glass panels */
+.kiosk-bg {
+  background: radial-gradient(1200px 700px at 85% -10%, rgba(103, 232, 249, 0.18), transparent 60%),
+    linear-gradient(160deg, #0a2350 0%, #0f3f86 50%, #1a64c2 100%);
+  background-attachment: fixed;
+  color: #fff;
+  font-feature-settings: 'cv11', 'ss01';
+  letter-spacing: -0.005em;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+.glass-strong {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+/* content cards on the kiosk stay solid white for readability */
+.kiosk .bg-white { color: #0f172a; }
 
 /* Kiosk: no text selection, no callouts, no accidental zoom */
 .kiosk { user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

@@ -61,15 +61,14 @@ export default function OpportunitiesPage() {
       {q.isError ? <ErrorState onRetry={() => q.refetch()} /> : q.isLoading ? <Spinner /> : items.length === 0 ? <Empty text={t('common.noResults')} /> : (
         <div className="grid grid-cols-2 gap-4">
           {items.map((o) => (
-            <button key={o.id} onClick={() => navigate(`/opportunities/${o.id}`)} className="press rounded-2xl bg-white p-6 text-left shadow-sm ring-1 ring-slate-200">
+            <button key={o.id} onClick={() => navigate(`/opportunities/${o.id}`)} className="press rounded-[28px] bg-white p-6 text-left shadow-lg shadow-black/10">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="cyan">{t(`opp.${o.type}`)}</Badge>
                 <Badge>{t(`opp.${o.scope}`)}</Badge>
                 <Deadline o={o} />
               </div>
-              <Bi row={o} field="title" as="h3" className="mt-3 text-2xl font-bold text-navy-900" />
+              <Bi row={o} field="title" as="h3" className="mt-3 text-2xl font-semibold text-slate-900" />
               {o.organization && <p className="text-slate-500">{o.organization}</p>}
-              <Bi row={o} field="description" as="p" className="mt-2 line-clamp-2 text-lg text-slate-600" />
             </button>
           ))}
         </div>
@@ -106,7 +105,7 @@ export function OpportunityDetailPage() {
           <Badge>{t(`opp.${o.scope}`)}</Badge>
           <Deadline o={o} />
         </div>
-        <Bi row={o} field="title" as="h1" className="mt-4 text-4xl font-bold text-navy-900" />
+        <Bi row={o} field="title" as="h1" className="mt-4 text-4xl font-semibold text-slate-900" />
         {o.organization && <p className="mt-1 text-xl text-slate-500">{o.organization}</p>}
         <Bi row={o} field="description" as="p" className="mt-6 text-xl leading-relaxed text-slate-700" />
         <dl className="mt-6 grid grid-cols-2 gap-4">

@@ -32,14 +32,13 @@ export default function AnnouncementsPage() {
       {q.isError ? <ErrorState onRetry={() => q.refetch()} /> : q.isLoading ? <Spinner /> : items.length === 0 ? <Empty text={t('common.noResults')} /> : (
         <div className="grid grid-cols-2 gap-4">
           {items.map((a) => (
-            <button key={a.id} onClick={() => navigate(`/announcements/${a.id}`)} className="press rounded-2xl bg-white p-6 text-left shadow-sm ring-1 ring-slate-200">
+            <button key={a.id} onClick={() => navigate(`/announcements/${a.id}`)} className="press rounded-[28px] bg-white p-6 text-left shadow-lg shadow-black/10">
               <div className="flex items-center gap-2">
                 <Badge tone="cyan">{t(`ann.${a.category}`)}</Badge>
                 {a.important && <Badge tone="amber"><Star className="size-4" /> {t('home.important')}</Badge>}
                 <span className="ml-auto text-sm text-slate-500">{formatDateTime(a.publish_at, lang, false)}</span>
               </div>
-              <Bi row={a} field="title" as="h3" className="mt-3 text-2xl font-bold text-navy-900" />
-              <Bi row={a} field="summary" as="p" className="mt-1 text-lg text-slate-600" />
+              <Bi row={a} field="title" as="h3" className="mt-3 text-2xl font-semibold text-slate-900" />
             </button>
           ))}
         </div>
@@ -65,7 +64,7 @@ export function AnnouncementDetailPage() {
         <span className="text-slate-500">{formatDateTime(a.publish_at, lang)}</span>
         {a.expires_at && <span className="text-slate-500">· {t('common.deadline')}: {formatDateTime(a.expires_at, lang, false)}</span>}
       </div>
-      <Bi row={a} field="title" as="h1" className="mt-4 text-4xl font-bold text-navy-900" />
+      <Bi row={a} field="title" as="h1" className="mt-4 text-4xl font-semibold text-slate-900" />
       {a.cover_url && <img src={a.cover_url} alt="" className="mt-6 max-h-96 w-full rounded-2xl object-cover" />}
       <Bi row={a} field="body" as="div" className="mt-6 text-xl leading-relaxed text-slate-700" />
       <div className="mt-8 flex gap-4">

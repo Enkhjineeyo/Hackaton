@@ -28,13 +28,13 @@ export default function DepartmentPage() {
           if (!list.length) return null;
           return (
             <div key={type} className="mb-6">
-              <h2 className="mb-3 text-2xl font-bold text-navy-900">{t(`staff.${type}`)}</h2>
+              <h2 className="mb-3 text-2xl font-semibold text-white">{t(`staff.${type}`)}</h2>
               <div className="grid grid-cols-3 gap-4">
                 {list.map((s) => (
-                  <button key={s.id} onClick={() => navigate(`/teachers/${s.id}`)} className="press flex items-center gap-4 rounded-2xl bg-white p-4 text-left ring-1 ring-slate-200">
+                  <button key={s.id} onClick={() => navigate(`/teachers/${s.id}`)} className="press flex items-center gap-4 rounded-[28px] bg-white p-4 text-left ring-1 ring-slate-200">
                     <Avatar ins={s} size="size-16" />
                     <div>
-                      <Bi row={s} field="full_name" className="block text-lg font-bold" />
+                      <Bi row={s} field="full_name" className="block text-lg font-semibold" />
                       <Bi row={s} field="title" className="block text-slate-500" />
                       {s.office && <div className="text-sm text-slate-500">{s.office}</div>}
                     </div>
@@ -48,8 +48,8 @@ export default function DepartmentPage() {
         <div className="grid grid-cols-2 gap-4">
           {items.map((c) => (
             <Card key={c.id} className="p-8">
-              <div className="text-sm font-bold uppercase tracking-wide text-accent-dark">{t(`dept.${c.section}`)}</div>
-              <Bi row={c} field="title" as="h2" className="mt-1 text-2xl font-bold text-navy-900" />
+              <div className="text-sm font-semibold uppercase tracking-wide text-accent-dark">{t(`dept.${c.section}`)}</div>
+              <Bi row={c} field="title" as="h2" className="mt-1 text-2xl font-semibold text-slate-900" />
               {c.image_url && <img src={c.image_url} alt="" className="mt-4 max-h-64 w-full rounded-xl object-cover" />}
               <Bi row={c} field="body" as="p" className="mt-3 text-lg leading-relaxed text-slate-700" />
             </Card>
@@ -71,7 +71,7 @@ export function ContactPage() {
         <div className="grid grid-cols-2 gap-6">
           {items.map((c) => (
             <Card key={c.id} className="p-8">
-              <Bi row={c} field="title" as="h2" className="text-2xl font-bold text-navy-900" />
+              <Bi row={c} field="title" as="h2" className="text-2xl font-semibold text-slate-900" />
               <Bi row={c} field="body" as="p" className="mt-3 text-xl leading-relaxed text-slate-700" />
               {c.image_url && <img src={c.image_url} alt="" className="mt-4 w-full rounded-xl" />}
             </Card>

@@ -47,10 +47,10 @@ export default function ClassroomsPage() {
     const active = !showDay && local.minutes >= toMin(s.start) && local.minutes < toMin(s.end);
     return (
       <div className={cn('flex items-center gap-4 rounded-xl p-3 ring-1', active ? 'bg-red-50 ring-red-200' : 'bg-white ring-slate-200')}>
-        <div className="w-32 text-lg font-bold tabular-nums text-navy-900">{s.start}–{s.end}</div>
-        <div className="grid h-12 w-16 place-items-center rounded-lg bg-navy-900 text-xl font-black text-white">{room(s.classroomId)}</div>
+        <div className="w-32 text-lg font-semibold tabular-nums text-slate-900">{s.start}–{s.end}</div>
+        <div className="grid h-12 w-16 place-items-center rounded-lg bg-navy-900 text-xl font-semibold text-white">{room(s.classroomId)}</div>
         <div className="flex-1">
-          <div className="text-lg font-semibold text-navy-900">{c ? `${c.code} · ${pick(c, 'name', lang).text}` : '—'}</div>
+          <div className="text-lg font-semibold text-slate-900">{c ? `${c.code} · ${pick(c, 'name', lang).text}` : '—'}</div>
           <div className="text-slate-500">{teacher(s.instructorId)}{s.oneTime && ' · ★'}</div>
         </div>
         {active && <StatusBadge status="in_progress" />}
@@ -96,7 +96,7 @@ export default function ClassroomsPage() {
           )}
           {tab === 'today' && (
             <div className="space-y-3">
-              <h2 className="text-2xl font-bold text-navy-900">{t(`days.${local.weekday}`)}</h2>
+              <h2 className="text-2xl font-semibold text-white">{t(`days.${local.weekday}`)}</h2>
               {today.length ? today.map((s, i) => <SessionRow key={i} s={s} />) : <Empty text={t('common.noResults')} />}
             </div>
           )}
@@ -104,14 +104,14 @@ export default function ClassroomsPage() {
             <div className="grid grid-cols-6 gap-3">
               {[1, 2, 3, 4, 5, 6].map((d) => (
                 <Card key={d} className={cn('p-3', d === local.weekday && 'ring-2 ring-accent')}>
-                  <h3 className="mb-2 text-center text-lg font-bold text-navy-900">{t(`days.${d}`)}</h3>
+                  <h3 className="mb-2 text-center text-lg font-semibold text-slate-900">{t(`days.${d}`)}</h3>
                   <div className="space-y-2">
                     {week[d].map((s, i) => {
                       const c = course(s.courseId);
                       return (
                         <div key={i} className="rounded-lg bg-slate-50 p-2 text-sm">
-                          <div className="font-bold tabular-nums">{s.start}–{s.end} · <span className="text-accent-dark">{room(s.classroomId)}</span></div>
-                          <div className="font-semibold text-navy-900">{c?.code}</div>
+                          <div className="font-semibold tabular-nums">{s.start}–{s.end} · <span className="text-accent-dark">{room(s.classroomId)}</span></div>
+                          <div className="font-semibold text-slate-900">{c?.code}</div>
                           <div className="text-slate-500">{c ? pick(c, 'name', lang).text : ''}</div>
                         </div>
                       );
@@ -156,7 +156,7 @@ function WeekList({ week, filter, Row }: { week: Record<number, Session[]>; filt
     <div className="mt-5 space-y-5">
       {days.map((d) => (
         <div key={d}>
-          <h3 className="mb-2 text-xl font-bold text-navy-900">{t(`days.${d}`)}</h3>
+          <h3 className="mb-2 text-xl font-semibold text-white">{t(`days.${d}`)}</h3>
           <div className="space-y-2">{week[d].filter(filter).map((s, i) => <Row key={i} s={s} showDay={d} />)}</div>
         </div>
       ))}

@@ -69,9 +69,9 @@ export function KioskSessionProvider({ children }: { children: ReactNode }) {
       {children}
       {showWarning && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-navy-950/70 backdrop-blur-sm">
-          <div className="fade-in w-[560px] rounded-3xl bg-white p-10 text-center shadow-2xl">
+          <div className="fade-in w-[560px] rounded-[28px] bg-white p-10 text-center shadow-2xl">
             <Clock className="mx-auto size-16 text-accent" />
-            <h2 className="mt-4 text-3xl font-bold text-navy-900">{t('idle.title')}</h2>
+            <h2 className="mt-4 text-3xl font-semibold text-slate-900">{t('idle.title')}</h2>
             <p className="mt-3 text-xl text-slate-600">{t('idle.body', { count: resetAfter - idle })}</p>
             <div className="mt-8 flex justify-center gap-4">
               <Button size="xl" variant="accent" onClick={() => { last.current = Date.now(); setIdle(0); }}>

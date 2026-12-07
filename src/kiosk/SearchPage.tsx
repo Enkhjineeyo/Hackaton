@@ -42,17 +42,17 @@ export default function SearchPage() {
         <Search className="absolute left-5 top-1/2 size-8 -translate-y-1/2 text-accent" />
         <Input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('home.searchPlaceholder')} className="h-20 pl-16 text-2xl" />
       </div>
-      <p className="mt-3 text-slate-500">{t('search.hint')}</p>
+      <p className="mt-3 text-white/60">{t('search.hint')}</p>
       {term && total === 0 && <Empty text={t('common.noResults')} />}
       <div className="mt-6 space-y-6">
         {groups.filter(([, h]) => h.length).map(([key, hits]) => (
           <div key={key}>
-            <h2 className="mb-2 text-xl font-bold text-navy-900">{t(`search.${key}`)} <span className="text-slate-400">({hits.length})</span></h2>
+            <h2 className="mb-2 text-xl font-semibold text-white">{t(`search.${key}`)} <span className="text-white/50">({hits.length})</span></h2>
             <div className="grid grid-cols-2 gap-3">
               {hits.slice(0, 8).map((h) => (
                 <Card key={h.id} className="press p-0">
                   <button onClick={() => navigate(h.to)} className="w-full p-4 text-left">
-                    <div className="text-lg font-semibold text-navy-900">{h.title}</div>
+                    <div className="text-lg font-semibold text-slate-900">{h.title}</div>
                     {h.sub && <div className="text-slate-500">{h.sub}</div>}
                   </button>
                 </Card>

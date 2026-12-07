@@ -74,11 +74,11 @@ export function RoomCard({ state, compact }: { state: RoomState; compact?: boole
   };
   const s = state;
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+    <div className="relative overflow-hidden rounded-[28px] bg-white p-5 shadow-lg shadow-black/10">
       <div className={cn('absolute inset-y-0 left-0 w-2', STATUS_STYLE[s.status].bar)} />
       <div className="flex items-start justify-between gap-2 pl-2">
         <div>
-          <div className={cn('font-black text-navy-900', compact ? 'text-3xl' : 'text-4xl')}>{s.classroom.code}</div>
+          <div className={cn('font-semibold tracking-tight text-slate-900', compact ? 'text-3xl' : 'text-4xl')}>{s.classroom.code}</div>
           {!compact && <div className="text-sm text-slate-500">{pick(s.classroom, 'name', lang).text}</div>}
         </div>
         <StatusBadge status={s.status} />
@@ -86,7 +86,7 @@ export function RoomCard({ state, compact }: { state: RoomState; compact?: boole
       <div className="mt-3 space-y-1 pl-2 text-base">
         {s.current && (
           <>
-            <div className="font-semibold text-navy-900">{compact ? courses.find((c) => c.id === s.current!.courseId)?.code : courseName(s.current.courseId)}</div>
+            <div className="font-semibold text-slate-900">{compact ? courses.find((c) => c.id === s.current!.courseId)?.code : courseName(s.current.courseId)}</div>
             {!compact && <div className="text-slate-600">{insName(s.current.instructorId)}</div>}
             <div className="text-slate-600 tabular-nums">
               {!compact && `${s.current.start}–${s.current.end} · `}<b className="text-red-600">{t('status.remaining', { count: s.minutesLeft ?? 0 })}</b>
