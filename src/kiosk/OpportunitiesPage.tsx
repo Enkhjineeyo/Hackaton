@@ -52,7 +52,7 @@ export default function OpportunitiesPage() {
 
   return (
     <div className="fade-in">
-      <PageTitle icon={<Sparkles className="size-9" />} title={t('nav.opportunities')} />
+      <PageTitle icon={<Sparkles className="size-9" />} title={t('nav.opportunities')} subtitle={t('hint.opportunities')} />
       <div className="mb-5 flex flex-col gap-3">
         <Chips value={scope} onChange={setScope} options={[{ value: 'all', label: t('common.all') }, { value: 'domestic', label: t('opp.domestic') }, { value: 'international', label: t('opp.international') }]} />
         <Chips value={group} onChange={setGroup} options={[{ value: 'all', label: t('common.all') }, ...['scholarship', 'internship', 'competition', 'event'].map((g) => ({ value: g, label: t(`opp.${g}`) }))]} />

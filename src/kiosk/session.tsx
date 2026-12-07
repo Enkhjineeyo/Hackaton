@@ -8,8 +8,11 @@ import { Button } from '@/components/ui';
 interface Ctx {
   sessionKey: number;
   resetSession: () => void;
+  /** Accessible mode: larger text, high contrast, content lowered for wheelchair users. Cleared with the session. */
+  a11y: boolean;
+  setA11y: (v: boolean) => void;
 }
-const SessionCtx = createContext<Ctx>({ sessionKey: 0, resetSession: () => {} });
+const SessionCtx = createContext<Ctx>({ sessionKey: 0, resetSession: () => {}, a11y: false, setA11y: () => {} });
 export const useKioskSession = () => useContext(SessionCtx);
 
 const EVENTS = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'input'] as const;
@@ -28,6 +31,7 @@ export function KioskSessionProvider({ children }: { children: ReactNode }) {
   const resetAfter = settings?.idle_reset_seconds ?? 90;
 
   const [sessionKey, setSessionKey] = useState(0);
+  const [a11y, setA11y] = useState(false);
   const [idle, setIdle] = useState(0);
   const last = useRef(Date.now());
   const dirty = useRef(false); // anything to clear?
@@ -36,6 +40,7 @@ export function KioskSessionProvider({ children }: { children: ReactNode }) {
     (document.activeElement as HTMLElement | null)?.blur();
     sessionStorage.removeItem('kiosk-scratch');
     i18n.changeLanguage('mn');
+    setA11y(false);
     setSessionKey((k) => k + 1);
     navigate('/', { replace: true });
     window.scrollTo(0, 0);
@@ -65,7 +70,7 @@ export function KioskSessionProvider({ children }: { children: ReactNode }) {
   const showWarning = dirty.current && idle >= warnAfter && idle < resetAfter;
 
   return (
-    <SessionCtx.Provider value={{ sessionKey, resetSession }}>
+    <SessionCtx.Provider value={{ sessionKey, resetSession, a11y, setA11y }}>
       {children}
       {showWarning && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-navy-950/70 backdrop-blur-sm">

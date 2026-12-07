@@ -25,7 +25,7 @@ export default function AnnouncementsPage() {
 
   return (
     <div className="fade-in">
-      <PageTitle icon={<Megaphone className="size-9" />} title={t('nav.announcements')} />
+      <PageTitle icon={<Megaphone className="size-9" />} title={t('nav.announcements')} subtitle={t('hint.announcements')} />
       <div className="mb-5">
         <Chips value={cat} onChange={setCat} options={[{ value: 'all', label: t('common.all') }, ...CATS.map((c) => ({ value: c, label: t(`ann.${c}`) }))]} />
       </div>

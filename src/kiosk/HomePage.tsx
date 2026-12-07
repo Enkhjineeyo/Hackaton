@@ -70,6 +70,7 @@ export default function HomePage() {
         <ChevronRight className="size-7 text-[#c5dfff]" />
       </button>
 
+      <h2 className="-mb-1 mt-1 text-lg font-semibold text-[#c5dfff]">{t('home.choose')}</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {SERVICES.map(({ key, to, icon: Icon }) => (
           <button key={key} onClick={() => navigate(to)} className="press glass-strong service-tile flex min-h-[116px] items-center gap-4 rounded-2xl px-5 text-left">

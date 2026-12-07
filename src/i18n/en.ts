@@ -2,7 +2,7 @@ import type { Dict } from './mn';
 const en: Dict = {
   app: { name: 'ISMD CONNECT', dept: 'Information Systems Management Department', uni: 'University of Finance and Economics', devMode: 'DEV MODE — demo data stored in this browser, emails are NOT sent', demoData: 'Demo data' },
   common: {
-    home: 'Home', back: 'Back', search: 'Search', close: 'Close', loading: 'Loading…', retry: 'Retry', all: 'All',
+    a11y: 'Accessibility', a11yOn: 'Accessible mode is on', home: 'Home', back: 'Back', search: 'Search', close: 'Close', loading: 'Loading…', retry: 'Retry', all: 'All',
     noResults: 'No results found', mnOnly: 'Available in Mongolian only', download: 'Download', open: 'Open', minutes: 'min', more: 'Details',
     networkError: 'Connection lost. Please wait a moment and try again.', offline: 'Offline', online: 'Online',
     help: 'Help', today: 'Today', deadline: 'Deadline', daysLeft: '{{count}} days left', closed: 'Closed', closingSoon: 'Closing soon', openStatus: 'Open',
@@ -18,7 +18,7 @@ const en: Dict = {
     requests: 'Leave, meetings, guidelines', contact: 'Address, phone, location',
   },
   home: {
-    searchPlaceholder: 'What are you looking for?', important: 'Important', upcoming: 'Upcoming', roomPreview: 'Classroom status',
+    choose: 'Please choose a service', searchPlaceholder: 'What are you looking for?', important: 'Important', upcoming: 'Upcoming', roomPreview: 'Classroom status',
     activeForms: 'Open registrations', touchToStart: 'Touch the screen to start',
     helpText: 'Tap a large card to open a section. Switch language at the top. The "Home" button at the bottom always brings you back. After 90 seconds of inactivity your information is cleared automatically.',
   },
@@ -40,7 +40,7 @@ const en: Dict = {
     domestic: 'Domestic', international: 'International', organization: 'Organization', eligibility: 'Eligibility', funding: 'Funding', requiredDocs: 'Required documents', location: 'Location', contact: 'Contact', applyForm: 'Fill in application form', applyLink: 'Application link',
   },
   form: {
-    submit: 'Submit', submitting: 'Submitting…', required: 'required', choose: 'Please choose', selectFile: 'Choose file', noFile: 'No file chosen',
+    progress: 'Required fields completed', submit: 'Submit', submitting: 'Submitting…', required: 'required', choose: 'Please choose', selectFile: 'Choose file', noFile: 'No file chosen',
     successTitle: 'Your request has been successfully submitted', requestId: 'Request ID', emailSent: 'A confirmation email has been sent to your email address.',
     emailFailed: 'Your request was saved, but the email could not be sent. The department will retry.', emailDev: 'DEV MODE: email not sent (email provider not configured).', emailNone: '',
     done: 'Finish', writeDown: 'Please note down your request ID.', closedMsg: 'This form is currently closed.', limitMsg: 'The submission limit has been reached.', rateMsg: 'Too many submissions. Please wait and try again.', serverMsg: 'A system error occurred. Please try again.',
@@ -62,6 +62,7 @@ const en: Dict = {
     newCode: 'Get a new code', myRequests: 'My requests', noRequests: 'No requests were submitted with this ID.', submitted: 'Submitted', updated: 'Updated',
     logout: 'Sign out', privacy: 'Nothing is stored on this kiosk. Tap "Sign out" when done; it also signs out automatically when idle.',
   },
+  hint: { teachers: 'Choose an instructor or search by name', announcements: 'Choose an announcement to read more', opportunities: 'Pick filters, then tap an opportunity', department: 'Choose a topic', forms: 'Choose a form to fill in', requests: 'Choose the type of request', classrooms: 'Choose a view' },
   keyboard: { space: 'Space', done: 'Done', lang: 'МН', num: '123', abc: 'ABC' },
 };
 export default en;

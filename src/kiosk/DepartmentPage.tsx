@@ -27,7 +27,7 @@ export default function DepartmentPage() {
 
   return (
     <div className="fade-in">
-      <PageTitle icon={<Building2 className="size-9" />} title={t('nav.department')} />
+      <PageTitle icon={<Building2 className="size-9" />} title={t('nav.department')} subtitle={t('hint.department')} />
       <div className="mb-6">
         <Chips
           value={active ?? ''}

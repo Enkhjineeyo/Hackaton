@@ -43,7 +43,7 @@ export default function TeachersPage() {
 
   return (
     <div className="fade-in">
-      <PageTitle icon={<GraduationCap className="size-9" />} title={t('nav.teachers')} right={
+      <PageTitle icon={<GraduationCap className="size-9" />} title={t('nav.teachers')} subtitle={t('hint.teachers')} right={
         <Chips value={tab} onChange={setTab} options={[{ value: 'instructors', label: t('teachers.instructors') }, { value: 'courses', label: t('teachers.courseList') }]} />
       } />
       <div className="relative mb-4">

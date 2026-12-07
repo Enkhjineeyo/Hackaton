@@ -61,9 +61,31 @@ export function DynamicForm({ fields, instructors, guidelines, initial = {}, sub
   };
 
   const label = (f: FormField) => pick(f, 'label', lang);
+  const isFilled = (f: FormField) => {
+    const v = values[f.key];
+    if (f.type === 'file') return !!files[f.key];
+    if (Array.isArray(v)) return v.length > 0;
+    if (typeof v === 'boolean') return v;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  };
+  const required = sorted.filter((f) => f.required && f.type !== 'info');
+  const done = required.filter(isFilled).length;
 
   return (
     <form onSubmit={submit} noValidate className="space-y-6">
+      {required.length > 0 && !preview && (
+        <div className="sticky top-0 z-10 -mx-2 rounded-2xl bg-white/95 px-2 pb-3 pt-1 backdrop-blur" aria-live="polite">
+          <div className="mb-2 flex items-center justify-between text-base font-semibold text-slate-700">
+            <span>{t('form.progress')}</span>
+            <span className={cn('tabular-nums', done === required.length && 'text-emerald-700')}>
+              {done === required.length && <CheckCircle2 className="mr-1 inline size-5" />}{done} / {required.length}
+            </span>
+          </div>
+          <div className="h-2.5 overflow-hidden rounded-full bg-slate-200">
+            <div className={cn('h-full rounded-full transition-[width] duration-200', done === required.length ? 'bg-emerald-500' : 'bg-accent')} style={{ width: `${(done / required.length) * 100}%` }} />
+          </div>
+        </div>
+      )}
       {sorted.map((f) => {
         const err = allErrors[f.key];
         const id = `field-${f.key}`;
@@ -75,7 +97,7 @@ export function DynamicForm({ fields, instructors, guidelines, initial = {}, sub
         const head = (
           <label htmlFor={id} className="mb-2 block text-lg font-semibold text-navy-900">
             {l.text}
-            {f.required && <span className="ml-2 text-red-600">*</span>}
+            {f.required && (isFilled(f) && !err ? <CheckCircle2 className="ml-2 inline size-5 text-emerald-600" aria-label="ok" /> : <span className="ml-2 text-red-600">*</span>)}
             {l.fallback && <span className="ml-2 rounded bg-amber-100 px-1.5 text-xs text-amber-800">{t('common.mnOnly')}</span>}
           </label>
         );

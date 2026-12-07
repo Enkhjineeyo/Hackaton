@@ -42,7 +42,7 @@ export default function FormsPage() {
   const q = usePublic('forms');
   return (
     <div className="fade-in">
-      <PageTitle icon={<ClipboardList className="size-9" />} title={t('nav.forms')} />
+      <PageTitle icon={<ClipboardList className="size-9" />} title={t('nav.forms')} subtitle={t('hint.forms')} />
       {q.isError ? <ErrorState onRetry={() => q.refetch()} /> : q.isLoading ? <Spinner /> : <FormGrid forms={(q.data ?? []).filter((f) => f.kind === 'custom')} />}
     </div>
   );
@@ -55,7 +55,7 @@ export function RequestsPage() {
   const forms = (q.data ?? []).filter((f) => f.kind !== 'custom').sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
   return (
     <div className="fade-in">
-      <PageTitle icon={<Send className="size-9" />} title={t('requests.title')} />
+      <PageTitle icon={<Send className="size-9" />} title={t('requests.title')} subtitle={t('hint.requests')} />
       {q.isError ? <ErrorState onRetry={() => q.refetch()} /> : q.isLoading ? <Spinner /> : <FormGrid forms={forms} />}
     </div>
   );

@@ -49,7 +49,7 @@ body { @apply bg-slate-100 text-slate-900 antialiased; }
 .press:active { transform: scale(0.97); }
 
 @keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.fade-in { animation: fade-in 200ms ease-out; }
+.fade-in { animation: fade-in 150ms ease-out; }
 @media (prefers-reduced-motion: reduce) { .fade-in, .press { animation: none; transition: none; } }
 
 /* Deep Navy / Ice Blue / Lavender refresh */
@@ -71,3 +71,26 @@ body { @apply bg-slate-100 text-slate-900 antialiased; }
   transition: left 380ms cubic-bezier(.2,.9,.25,1.15), width 380ms cubic-bezier(.2,.9,.25,1.15); }
 .chip-idle { background: #142034; border: 1px solid #40516e; }
 @media (prefers-reduced-motion: reduce) { .chip-pill { transition: none; } }
+
+/* Primary navigation button (Home) and toggled tools */
+.kiosk .nav-primary { background: #c5dfff; color: #0b1220; border-color: #c5dfff; }
+.kiosk .nav-on { background: #b9b8f5; color: #0b1220; border-color: #b9b8f5; }
+
+/* English UI uses Lexend (readability font recommended for kiosks). It has no Cyrillic,
+   so Mongolian stays on Inter instead of mixing two typefaces in one word. */
+.kiosk.lang-en { font-family: 'Lexend Variable', 'Inter Variable', system-ui, sans-serif; letter-spacing: 0; }
+
+/* Accessible mode: high contrast, larger content, and content starts lower on the portrait
+   screen so it is reachable from a wheelchair. Toggled from the bottom bar, cleared on session reset. */
+.kiosk.a11y { background: #000; color: #fff; }
+.kiosk.a11y > div { background: #000; border-color: #fff; }
+.kiosk.a11y main { padding-top: 22vh; zoom: 1.12; }
+.kiosk.a11y .glass, .kiosk.a11y .glass-strong, .kiosk.a11y .chip-idle { background: #000; border: 2px solid #fff; }
+.kiosk.a11y .service-icon { background: #fff; }
+.kiosk.a11y .service-icon svg { color: #000; }
+.kiosk.a11y [class*='text-white\/'], .kiosk.a11y [class*='text-[#c5dfff]'] { color: #fff; }
+.kiosk.a11y .chip-pill, .kiosk.a11y .nav-primary, .kiosk.a11y .nav-on { background: #ffe14d; border-color: #ffe14d; color: #000; box-shadow: none; }
+.kiosk.a11y .text-slate-500, .kiosk.a11y .text-slate-600 { color: #1f2937; }
+.kiosk.a11y nav { background: #000; border-top: 2px solid #fff; }
+.kiosk .a11y-banner { background: #ffe14d; color: #000; }
+.kiosk.a11y button:focus-visible, .kiosk.a11y a:focus-visible, .kiosk.a11y input:focus-visible { outline: 4px solid #ffe14d; outline-offset: 3px; }

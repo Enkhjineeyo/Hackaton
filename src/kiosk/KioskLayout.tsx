@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, HelpCircle, Home, Search, Wifi, WifiOff } from 'lucide-react';
+import { Accessibility, ArrowLeft, HelpCircle, Home, Search, Wifi, WifiOff } from 'lucide-react';
 import { useLang } from '@/i18n';
 import { formatClock } from '@/lib/time';
 import { isDevMode } from '@/data';
@@ -71,7 +71,7 @@ function Shell() {
   const online = useOnline();
   const navigate = useNavigate();
   const location = useLocation();
-  const { sessionKey, resetSession } = useKioskSession();
+  const { sessionKey, resetSession, a11y, setA11y } = useKioskSession();
   const [help, setHelp] = useState(false);
   const clock = formatClock(now, lang);
   const atHome = location.pathname === '/';
@@ -84,9 +84,9 @@ function Shell() {
     return () => window.removeEventListener('pointerdown', go);
   }, [location.search]);
 
-  const navBtn = 'press glass flex h-16 items-center gap-3 rounded-full px-7 text-xl font-semibold text-white';
+  const navBtn = 'press glass flex h-16 items-center gap-3 rounded-full px-6 text-xl font-semibold text-white';
   return (
-    <div className="kiosk kiosk-bg min-h-screen">
+    <div className={cn('kiosk kiosk-bg min-h-screen', a11y && 'a11y', lang === 'en' && 'lang-en')}>
     {/* Portrait kiosk column (1080 px wide). On a landscape monitor it stays centred as a vertical screen. */}
     <div className="relative mx-auto flex min-h-screen w-full max-w-[1080px] flex-col">
       {isDevMode && <div className="bg-[#1b2940] py-1 text-center text-xs font-semibold text-[#c5dfff]">{t('app.devMode')}</div>}
@@ -111,6 +111,7 @@ function Shell() {
         </div>
       </header>
 
+      {a11y && <div className="a11y-banner mx-4 mt-4 rounded-2xl px-5 py-3 text-center text-lg font-semibold sm:mx-8">{t('common.a11yOn')}</div>}
       {!online && <div className="mx-10 mt-3 rounded-2xl bg-red-500/90 py-3 text-center text-lg font-semibold">{t('common.networkError')}</div>}
 
       <main key={sessionKey} className="flex-1 px-4 py-5 pb-40 sm:px-8">
@@ -118,22 +119,26 @@ function Shell() {
       </main>
 
       <nav className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[1080px] -translate-x-1/2 items-center justify-between gap-4 border-t border-white/15 bg-[#111b2e]/95 px-4 pb-5 pt-4 sm:px-8 backdrop-blur-xl">
+        {/* Secondary tools on the left; primary navigation (back / home) on the right, where most hands reach */}
         <div className="flex gap-3">
-          <button className={cn(navBtn, atHome && 'opacity-60')} onClick={() => navigate('/')}>
-            <Home className="size-6" /> {t('common.home')}
+          <button className={cn(navBtn, a11y && 'nav-on')} onClick={() => setA11y(!a11y)} aria-pressed={a11y}>
+            <Accessibility className="size-6" /> {t('common.a11y')}
+          </button>
+          <button className={navBtn} onClick={() => setHelp(true)} aria-label={t('common.help')}>
+            <HelpCircle className="size-6" />
+          </button>
+        </div>
+        <div className="flex gap-3">
+          <button className={navBtn} onClick={() => navigate('/search')}>
+            <Search className="size-6" /> {t('common.search')}
           </button>
           {!atHome && (
             <button className={navBtn} onClick={() => navigate(-1)}>
               <ArrowLeft className="size-6" /> {t('common.back')}
             </button>
           )}
-        </div>
-        <div className="flex gap-3">
-          <button className={navBtn} onClick={() => navigate('/search')}>
-            <Search className="size-6" /> {t('common.search')}
-          </button>
-          <button className={navBtn} onClick={() => setHelp(true)} aria-label={t('common.help')}>
-            <HelpCircle className="size-6" />
+          <button className={cn(navBtn, 'nav-primary')} onClick={() => navigate('/')}>
+            <Home className="size-6" /> {t('common.home')}
           </button>
         </div>
       </nav>
@@ -170,7 +175,7 @@ export function PageTitle({ icon, title, subtitle, right }: { icon?: React.React
         {icon && <div className="glass-strong grid size-16 place-items-center rounded-2xl text-white">{icon}</div>}
         <div>
           <h1 className="text-[40px] font-semibold leading-tight tracking-tight text-white">{title}</h1>
-          {subtitle && <p className="mt-1 text-base font-medium text-white/55">{subtitle}</p>}
+          {subtitle && <p className="mt-1 text-lg font-medium text-[#c5dfff]">{subtitle}</p>}
         </div>
       </div>
       {right}
