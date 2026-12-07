@@ -81,7 +81,7 @@ export default function DepartmentPage() {
       )}
 
       {photo !== null && gallery[photo] && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-[#061226]/90 p-8" onClick={() => setPhoto(null)}>
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-[#030308]/90 p-8" onClick={() => setPhoto(null)}>
           <img src={gallery[photo].url!} alt="" className="max-h-[75vh] max-w-full rounded-2xl object-contain" />
           <div className="text-2xl font-semibold">{pick(gallery[photo], 'title', lang).text}</div>
           <button className="press glass flex h-16 items-center gap-3 rounded-full px-8 text-xl font-semibold"><X className="size-6" /> {t('common.close')}</button>

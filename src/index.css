@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-navy-950: #061a3d;
-  --color-navy-900: #0c2f66;
-  --color-navy-800: #134080;
-  --color-navy-700: #1a52a0;
-  --color-accent: #2f80ed;
-  --color-accent-dark: #1a64c2;
+  --color-navy-950: #080b24;
+  --color-navy-900: #141c4f;
+  --color-navy-800: #1d2766;
+  --color-navy-700: #2a3488;
+  --color-accent: #6c63ff;
+  --color-accent-dark: #4f46e5;
   --font-sans: 'Inter Variable', 'Inter', 'Segoe UI', 'Roboto', system-ui, sans-serif;
   --color-sky-glass: #1e63c4;
 }
@@ -17,7 +17,7 @@ body { @apply bg-slate-100 text-slate-900 antialiased; }
 /* Kiosk visual identity: calm blue backdrop with frosted-glass panels */
 .kiosk-bg {
   background: radial-gradient(1200px 700px at 85% -10%, rgba(103, 232, 249, 0.18), transparent 60%),
-    linear-gradient(160deg, #0a2350 0%, #0f3f86 50%, #1a64c2 100%);
+    linear-gradient(160deg, #0a2350 0%, #1b2470 50%, #1a64c2 100%);
   background-attachment: fixed;
   color: #fff;
   font-feature-settings: 'cv11', 'ss01';
@@ -53,13 +53,14 @@ body { @apply bg-slate-100 text-slate-900 antialiased; }
 @media (prefers-reduced-motion: reduce) { .fade-in, .press { animation: none; transition: none; } }
 
 /* Deep Navy / Ice Blue / Lavender refresh */
-.kiosk-bg { background: #0b1220; color: #f5f8ff; }
-.kiosk-bg > div { background: #111b2e; border-inline: 1px solid #34445e; }
-.kiosk .glass { background: #142034; border: 1px solid #40516e; backdrop-filter: none; }
-.kiosk .glass-strong { background: #1b2940; border: 1px solid #3b4c68; backdrop-filter: none; }
-.kiosk .service-icon { background: #35476c; }
-.kiosk .service-tile:hover { background: #243653; border-color: #b9b8f5; }
-.kiosk .text-white\/55, .kiosk .text-white\/60, .kiosk .text-white\/50 { color: #c5dfff; }
+.kiosk-bg { background: #050507; color: #f4f3ff; }
+/* Navy column on black, with a faint lavender glow at the top */
+.kiosk-bg > div { background: radial-gradient(900px 500px at 80% -5%, rgba(185,184,245,0.14), transparent 60%), linear-gradient(180deg, #0c1233 0%, #070918 55%, #050507 100%); border-inline: 1px solid #1c2456; }
+.kiosk .glass { background: #111a42; border: 1px solid #2e3a80; backdrop-filter: none; }
+.kiosk .glass-strong { background: #16225a; border: 1px solid #36439a; backdrop-filter: none; }
+.kiosk .service-icon { background: #262f78; box-shadow: inset 0 0 0 1px rgba(185,184,245,0.35); }
+.kiosk .service-tile:hover { background: #1d2a6e; border-color: #b9b8f5; }
+.kiosk .text-white\/55, .kiosk .text-white\/60, .kiosk .text-white\/50 { color: #c9c6ff; }
 .kiosk button:focus-visible, .kiosk a:focus-visible { outline: 3px solid #b9b8f5; outline-offset: 3px; }
 @media(max-width: 640px) { .kiosk header > div:first-child { flex-wrap: wrap; } .kiosk nav button { padding-inline: 12px; font-size: 14px; } }
 
@@ -67,14 +68,14 @@ body { @apply bg-slate-100 text-slate-900 antialiased; }
 .chip-row { scrollbar-width: none; scroll-snap-type: x proximity; }
 .chip-row::-webkit-scrollbar { display: none; }
 .chip-row > button { scroll-snap-align: center; }
-.chip-pill { background: #c5dfff; box-shadow: 0 6px 20px rgba(185, 184, 245, 0.35);
+.chip-pill { background: #b9b8f5; box-shadow: 0 6px 20px rgba(185, 184, 245, 0.35);
   transition: left 380ms cubic-bezier(.2,.9,.25,1.15), width 380ms cubic-bezier(.2,.9,.25,1.15); }
-.chip-idle { background: #142034; border: 1px solid #40516e; }
+.chip-idle { background: #111a42; border: 1px solid #2e3a80; }
 @media (prefers-reduced-motion: reduce) { .chip-pill { transition: none; } }
 
 /* Primary navigation button (Home) and toggled tools */
-.kiosk .nav-primary { background: #c5dfff; color: #0b1220; border-color: #c5dfff; }
-.kiosk .nav-on { background: #b9b8f5; color: #0b1220; border-color: #b9b8f5; }
+.kiosk .nav-primary { background: #b9b8f5; color: #050507; border-color: #b9b8f5; }
+.kiosk .nav-on { background: #ffffff; color: #141c4f; border-color: #ffffff; }
 
 /* English UI uses Lexend (readability font recommended for kiosks). It has no Cyrillic,
    so Mongolian stays on Inter instead of mixing two typefaces in one word. */
@@ -88,7 +89,7 @@ body { @apply bg-slate-100 text-slate-900 antialiased; }
 .kiosk.a11y .glass, .kiosk.a11y .glass-strong, .kiosk.a11y .chip-idle { background: #000; border: 2px solid #fff; }
 .kiosk.a11y .service-icon { background: #fff; }
 .kiosk.a11y .service-icon svg { color: #000; }
-.kiosk.a11y [class*='text-white\/'], .kiosk.a11y [class*='text-[#c5dfff]'] { color: #fff; }
+.kiosk.a11y [class*='text-white\/'], .kiosk.a11y [class*='text-[#c9c6ff]'] { color: #fff; }
 .kiosk.a11y .chip-pill, .kiosk.a11y .nav-primary, .kiosk.a11y .nav-on { background: #ffe14d; border-color: #ffe14d; color: #000; box-shadow: none; }
 .kiosk.a11y .text-slate-500, .kiosk.a11y .text-slate-600 { color: #1f2937; }
 .kiosk.a11y nav { background: #000; border-top: 2px solid #fff; }

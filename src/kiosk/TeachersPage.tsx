@@ -12,7 +12,7 @@ export function Avatar({ ins, size = 'size-20' }: { ins: Instructor; size?: stri
   return ins.photo_url ? (
     <img src={ins.photo_url} alt="" className={`${size} rounded-2xl object-cover`} />
   ) : (
-    <div className={`${size} grid shrink-0 place-items-center rounded-2xl bg-[#e8f0fb] text-3xl font-semibold text-[#0f3f86]`}>{initials}</div>
+    <div className={`${size} grid shrink-0 place-items-center rounded-2xl bg-[#ecebff] text-3xl font-semibold text-[#1b2470]`}>{initials}</div>
   );
 }
 

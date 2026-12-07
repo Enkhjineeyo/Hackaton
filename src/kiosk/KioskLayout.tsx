@@ -35,7 +35,7 @@ function useOnline() {
 export function Logo({ small }: { small?: boolean }) {
   return (
     <div className="flex items-center gap-4">
-      <div className={cn('grid place-items-center rounded-2xl bg-white font-extrabold text-[#0f3f86]', small ? 'size-10 text-base' : 'size-14 text-xl')}>IS</div>
+      <div className={cn('grid place-items-center rounded-2xl bg-white font-extrabold text-[#1b2470]', small ? 'size-10 text-base' : 'size-14 text-xl')}>IS</div>
       <div className="leading-none">
         <div className={cn('font-semibold tracking-tight text-white', small ? 'text-lg' : 'text-[28px]')}>ISMD Connect</div>
         {!small && <LogoSub />}
@@ -56,7 +56,7 @@ function LangSwitch() {
         <button
           key={l}
           onClick={() => setLang(l)}
-          className={cn('press h-12 min-w-28 rounded-full px-5 text-lg font-semibold', lang === l ? 'bg-white text-[#0f3f86]' : 'text-white/80')}
+          className={cn('press h-12 min-w-28 rounded-full px-5 text-lg font-semibold', lang === l ? 'bg-white text-[#1b2470]' : 'text-white/80')}
         >
           {l === 'mn' ? 'Монгол' : 'English'}
         </button>
@@ -89,7 +89,7 @@ function Shell() {
     <div className={cn('kiosk kiosk-bg min-h-screen', a11y && 'a11y', lang === 'en' && 'lang-en')}>
     {/* Portrait kiosk column (1080 px wide). On a landscape monitor it stays centred as a vertical screen. */}
     <div className="relative mx-auto flex min-h-screen w-full max-w-[1080px] flex-col">
-      {isDevMode && <div className="bg-[#1b2940] py-1 text-center text-xs font-semibold text-[#c5dfff]">{t('app.devMode')}</div>}
+      {isDevMode && <div className="bg-[#16225a] py-1 text-center text-xs font-semibold text-[#c9c6ff]">{t('app.devMode')}</div>}
       <header className="px-4 pt-6 sm:px-8">
         <div className="flex items-center justify-between gap-6">
           <button onClick={resetSession} className="text-left">
@@ -118,7 +118,7 @@ function Shell() {
         <Outlet />
       </main>
 
-      <nav className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[1080px] -translate-x-1/2 items-center justify-between gap-4 border-t border-white/15 bg-[#111b2e]/95 px-4 pb-5 pt-4 sm:px-8 backdrop-blur-xl">
+      <nav className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[1080px] -translate-x-1/2 items-center justify-between gap-4 border-t border-white/15 bg-[#0a0d1f]/95 px-4 pb-5 pt-4 sm:px-8 backdrop-blur-xl">
         {/* Secondary tools on the left; primary navigation (back / home) on the right, where most hands reach */}
         <div className="flex gap-3">
           <button className={cn(navBtn, a11y && 'nav-on')} onClick={() => setA11y(!a11y)} aria-pressed={a11y}>
@@ -144,7 +144,7 @@ function Shell() {
       </nav>
 
       {help && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#061226]/60 backdrop-blur-sm" onClick={() => setHelp(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#030308]/60 backdrop-blur-sm" onClick={() => setHelp(false)}>
           <div className="fade-in max-w-2xl rounded-[32px] bg-white p-10 text-slate-900" onClick={(e) => e.stopPropagation()}>
             <h2 className="flex items-center gap-3 text-3xl font-semibold">
               <HelpCircle className="size-9 text-[#1a64c2]" /> {t('common.help')}
@@ -175,7 +175,7 @@ export function PageTitle({ icon, title, subtitle, right }: { icon?: React.React
         {icon && <div className="glass-strong grid size-16 place-items-center rounded-2xl text-white">{icon}</div>}
         <div>
           <h1 className="text-[40px] font-semibold leading-tight tracking-tight text-white">{title}</h1>
-          {subtitle && <p className="mt-1 text-lg font-medium text-[#c5dfff]">{subtitle}</p>}
+          {subtitle && <p className="mt-1 text-lg font-medium text-[#c9c6ff]">{subtitle}</p>}
         </div>
       </div>
       {right}
@@ -247,7 +247,7 @@ export function Chips<T extends string>({ value, onChange, options }: { value: T
             data-value={o.value}
             aria-pressed={active}
             onClick={() => onChange(o.value)}
-            className={cn('press relative z-10 h-12 shrink-0 whitespace-nowrap rounded-full px-5 text-lg font-medium transition-colors duration-300', active ? 'text-[#0b1220]' : 'chip-idle text-white/85')}
+            className={cn('press relative z-10 h-12 shrink-0 whitespace-nowrap rounded-full px-5 text-lg font-medium transition-colors duration-300', active ? 'text-[#050507]' : 'chip-idle text-white/85')}
           >
             {o.label}
           </button>

@@ -74,7 +74,7 @@ export default function MyInfoPage() {
   };
 
   const noticeBox = notice && (
-    <p className={cn('mt-5 rounded-2xl p-4 text-lg', notice.tone === 'error' ? 'bg-red-50 text-red-800' : notice.tone === 'warn' ? 'bg-amber-50 text-amber-800' : 'bg-[#e8f0fb] text-[#0f3f86]')}>
+    <p className={cn('mt-5 rounded-2xl p-4 text-lg', notice.tone === 'error' ? 'bg-red-50 text-red-800' : notice.tone === 'warn' ? 'bg-amber-50 text-amber-800' : 'bg-[#ecebff] text-[#1b2470]')}>
       {notice.text}
     </p>
   );
@@ -148,7 +148,7 @@ export default function MyInfoPage() {
       {step === 'done' && data && (
         <>
           <div className="glass mb-5 flex items-center gap-5 rounded-[28px] p-6">
-            <div className="grid size-16 place-items-center rounded-2xl bg-white text-2xl font-semibold text-[#0f3f86]">
+            <div className="grid size-16 place-items-center rounded-2xl bg-white text-2xl font-semibold text-[#1b2470]">
               {(data.student_name ?? data.student_code).slice(0, 1)}
             </div>
             <div>
@@ -165,7 +165,7 @@ export default function MyInfoPage() {
                 <div key={r.public_id} className={cn('px-7 py-6', i && 'border-t border-slate-100')}>
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <div className="font-mono text-lg font-semibold tracking-wide text-[#0f3f86]">{r.public_id}</div>
+                      <div className="font-mono text-lg font-semibold tracking-wide text-[#1b2470]">{r.public_id}</div>
                       <div className="mt-1 text-[22px] font-semibold text-slate-900">{lang === 'en' ? r.form_title_en ?? r.form_title_mn : r.form_title_mn}</div>
                       <div className="mt-1 text-base text-slate-500">{t('me.submitted')}: {formatDateTime(r.created_at, lang)}</div>
                     </div>

@@ -61,23 +61,23 @@ export default function HomePage() {
 
       <button onClick={() => navigate('/me')} className="press glass-strong service-tile flex min-h-[104px] items-center gap-4 rounded-2xl border-[#b9b8f5]/60 px-5 text-left">
         <div className="grid size-[56px] shrink-0 place-items-center rounded-xl bg-[#b9b8f5]">
-          <UserRound className="size-7 text-[#0b1220]" strokeWidth={1.8} />
+          <UserRound className="size-7 text-[#050507]" strokeWidth={1.8} />
         </div>
         <div className="min-w-0 flex-1">
           <div className="text-xl font-semibold leading-tight">{t('me.tile')}</div>
-          <div className="mt-1.5 text-sm text-[#c5dfff]">{t('me.tileSub')}</div>
+          <div className="mt-1.5 text-sm text-[#c9c6ff]">{t('me.tileSub')}</div>
         </div>
-        <ChevronRight className="size-7 text-[#c5dfff]" />
+        <ChevronRight className="size-7 text-[#c9c6ff]" />
       </button>
 
-      <h2 className="-mb-1 mt-1 text-lg font-semibold text-[#c5dfff]">{t('home.choose')}</h2>
+      <h2 className="-mb-1 mt-1 text-lg font-semibold text-[#c9c6ff]">{t('home.choose')}</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {SERVICES.map(({ key, to, icon: Icon }) => (
           <button key={key} onClick={() => navigate(to)} className="press glass-strong service-tile flex min-h-[116px] items-center gap-4 rounded-2xl px-5 text-left">
             <div className="grid size-[56px] shrink-0 place-items-center rounded-xl service-icon">
-              <Icon className="size-7 text-[#c5dfff]" strokeWidth={1.8} />
+              <Icon className="size-7 text-[#c9c6ff]" strokeWidth={1.8} />
             </div>
-            <div className="min-w-0"><div className="text-lg font-semibold leading-tight">{t(`nav.${key}`)}</div><div className="mt-2 text-sm leading-snug text-[#c5dfff]">{descriptions[key][lang === "mn" ? 0 : 1]}</div></div>
+            <div className="min-w-0"><div className="text-lg font-semibold leading-tight">{t(`nav.${key}`)}</div><div className="mt-2 text-sm leading-snug text-[#c9c6ff]">{descriptions[key][lang === "mn" ? 0 : 1]}</div></div>
           </button>
         ))}
       </div>
@@ -85,7 +85,7 @@ export default function HomePage() {
       {activeForms.length > 0 && (
         <div className="flex flex-wrap gap-3">
           {activeForms.map((f) => (
-            <button key={f.id} onClick={() => navigate(`/forms/${f.slug}`)} className="press flex h-14 items-center gap-3 rounded-full bg-white px-6 text-lg font-semibold text-[#0f3f86]">
+            <button key={f.id} onClick={() => navigate(`/forms/${f.slug}`)} className="press flex h-14 items-center gap-3 rounded-full bg-white px-6 text-lg font-semibold text-[#1b2470]">
               <ClipboardList className="size-5" /> {pick(f, 'title', lang).text} <ChevronRight className="size-5" />
             </button>
           ))}

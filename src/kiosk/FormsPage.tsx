@@ -25,7 +25,7 @@ function FormGrid({ forms }: { forms: Form[] }) {
     <div className="overflow-hidden rounded-[28px] bg-white">
       {forms.map((f, i) => (
         <button key={f.id} onClick={() => navigate(`/forms/${f.slug}`)} className={`press flex w-full items-center gap-5 px-6 py-5 text-left ${i ? 'border-t border-slate-100' : ''}`}>
-          <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[#e8f0fb]"><FormIcon name={f.icon} className="size-8 text-[#0f3f86]" /></div>
+          <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[#ecebff]"><FormIcon name={f.icon} className="size-8 text-[#1b2470]" /></div>
           <div className="min-w-0 flex-1">
             <Bi row={f} field="title" as="h3" className="text-[22px] font-semibold text-slate-900" />
             {f.closes_at && <p className="mt-1 text-base font-semibold text-amber-700">{t('form.deadline')}: {formatDateTime(f.closes_at, lang)}</p>}

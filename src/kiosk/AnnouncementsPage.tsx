@@ -33,7 +33,7 @@ export default function AnnouncementsPage() {
         <div className="overflow-hidden rounded-[28px] bg-white">
           {items.map((a, i) => (
             <button key={a.id} onClick={() => navigate(`/announcements/${a.id}`)} className={`press flex w-full items-center gap-5 p-5 text-left ${i ? 'border-t border-slate-100' : ''}`}>
-              {a.cover_url ? <img src={a.cover_url} alt="" className="size-28 shrink-0 rounded-2xl object-cover" /> : <div className="grid size-28 shrink-0 place-items-center rounded-2xl bg-[#e8f0fb]"><Megaphone className="size-10 text-[#0f3f86]" /></div>}
+              {a.cover_url ? <img src={a.cover_url} alt="" className="size-28 shrink-0 rounded-2xl object-cover" /> : <div className="grid size-28 shrink-0 place-items-center rounded-2xl bg-[#ecebff]"><Megaphone className="size-10 text-[#1b2470]" /></div>}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <Badge tone="cyan">{t(`ann.${a.category}`)}</Badge>
