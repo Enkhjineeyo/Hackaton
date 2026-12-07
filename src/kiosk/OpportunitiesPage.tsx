@@ -43,20 +43,20 @@ export default function OpportunitiesPage() {
   const q = usePublic('opportunities');
   const [scope, setScope] = useState('all');
   const [group, setGroup] = useState('all');
-  const [state, setState] = useState('all');
+  const [state, setState] = useState('active');
   const items = (q.data ?? [])
     .filter((o) => scope === 'all' || o.scope === scope)
     .filter((o) => group === 'all' || GROUP[o.type] === group)
-    .filter((o) => state === 'all' || oppState(o, now) === state || (state === 'open' && oppState(o, now) === 'none'))
+    .filter((o) => state === 'all' || (state === 'active' && oppState(o, now) !== 'closed') || oppState(o, now) === state || (state === 'open' && oppState(o, now) === 'none'))
     .sort((a, b) => (a.deadline ?? '9').localeCompare(b.deadline ?? '9'));
 
   return (
     <div className="fade-in">
       <PageTitle icon={<Sparkles className="size-9" />} title={t('nav.opportunities')} />
-      <div className="mb-5 flex flex-wrap gap-6">
+      <div className="mb-5 flex flex-col gap-3">
         <Chips value={scope} onChange={setScope} options={[{ value: 'all', label: t('common.all') }, { value: 'domestic', label: t('opp.domestic') }, { value: 'international', label: t('opp.international') }]} />
         <Chips value={group} onChange={setGroup} options={[{ value: 'all', label: t('common.all') }, ...['scholarship', 'internship', 'competition', 'event'].map((g) => ({ value: g, label: t(`opp.${g}`) }))]} />
-        <Chips value={state} onChange={setState} options={[{ value: 'all', label: t('common.all') }, { value: 'open', label: t('common.openStatus') }, { value: 'closing', label: t('common.closingSoon') }, { value: 'closed', label: t('common.closed') }]} />
+        <Chips value={state} onChange={setState} options={[{ value: 'active', label: t('opp.active') }, { value: 'all', label: t('common.all') }, { value: 'open', label: t('common.openStatus') }, { value: 'closing', label: t('common.closingSoon') }, { value: 'closed', label: t('common.closed') }]} />
       </div>
       {q.isError ? <ErrorState onRetry={() => q.refetch()} /> : q.isLoading ? <Spinner /> : items.length === 0 ? <Empty text={t('common.noResults')} /> : (
         <div className="overflow-hidden rounded-[28px] bg-white">

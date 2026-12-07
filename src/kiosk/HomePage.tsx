@@ -7,6 +7,8 @@ import { daysUntil, formatDateTime } from '@/lib/time';
 import { STATUS_STYLE, useRoomStates } from './rooms';
 import { useNow } from './KioskLayout';
 
+const descriptions: Record<string, [string, string]> = { classrooms: ["Сул өрөө, хичээлийн цаг", "Available rooms and schedules"], teachers: ["Багшийн лавлах, зөвлөгөө", "Faculty directory and advising"], announcements: ["Тэнхимийн шинэ мэдээлэл", "Latest department news"], opportunities: ["Дадлага, тэмцээн, олимпиад", "Internships, contests and olympiads"], requests: ["Зөвлөгөө, санал хүсэлт", "Advice and requests"], forms: ["Цахим бүртгэл", "Online registration"], department: ["Тэнхимийн танилцуулга", "About the department"], contact: ["Холбоо барих мэдээлэл", "Contact information"] };
+
 const SERVICES = [
   { key: 'classrooms', to: '/classrooms', icon: DoorOpen },
   { key: 'teachers', to: '/teachers', icon: GraduationCap },
@@ -45,7 +47,7 @@ export default function HomePage() {
     .sort((a, b) => Number(b.important) - Number(a.important) || b.publish_at.localeCompare(a.publish_at))
     .slice(0, 2);
   const upcoming = (opportunities.data ?? [])
-    .filter((o) => o.deadline && daysUntil(o.deadline, now) >= 0)
+    .filter((o) => o.deadline && new Date(o.deadline) >= now)
     .sort((a, b) => a.deadline!.localeCompare(b.deadline!))
     .slice(0, 3);
   const activeForms = (forms.data ?? []).filter((f) => f.kind === 'custom' && f.show_on_home);
@@ -53,25 +55,28 @@ export default function HomePage() {
 
   return (
     <div className="fade-in flex flex-col gap-5">
-      <button onClick={() => navigate('/search')} className="press glass flex h-[76px] items-center gap-4 rounded-full px-7 text-left text-[22px] text-white/60">
+      <button onClick={() => navigate('/search')} className="press glass flex h-[76px] items-center gap-4 rounded-2xl px-7 text-left text-[22px] text-white/60">
         <Search className="size-7 text-white/80" /> {t('home.searchPlaceholder')}
       </button>
 
-      <button onClick={() => navigate('/me')} className="press flex h-[112px] items-center gap-5 rounded-[28px] bg-white px-6 text-left text-[#0f3f86]">
-        <div className="grid size-[68px] shrink-0 place-items-center rounded-[20px] bg-[#e8f0fb]">
-          <UserRound className="size-9" strokeWidth={1.8} />
+      <button onClick={() => navigate('/me')} className="press glass-strong service-tile flex min-h-[104px] items-center gap-4 rounded-2xl border-[#b9b8f5]/60 px-5 text-left">
+        <div className="grid size-[56px] shrink-0 place-items-center rounded-xl bg-[#b9b8f5]">
+          <UserRound className="size-7 text-[#0b1220]" strokeWidth={1.8} />
         </div>
-        <div className="flex-1 text-[26px] font-semibold leading-tight">{t('me.tile')}</div>
-        <ChevronRight className="size-8 text-slate-400" />
+        <div className="min-w-0 flex-1">
+          <div className="text-xl font-semibold leading-tight">{t('me.tile')}</div>
+          <div className="mt-1.5 text-sm text-[#c5dfff]">{t('me.tileSub')}</div>
+        </div>
+        <ChevronRight className="size-7 text-[#c5dfff]" />
       </button>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {SERVICES.map(({ key, to, icon: Icon }) => (
-          <button key={key} onClick={() => navigate(to)} className="press glass-strong flex h-[132px] items-center gap-5 rounded-[28px] px-6 text-left">
-            <div className="grid size-[72px] shrink-0 place-items-center rounded-[20px] bg-white">
-              <Icon className="size-9 text-[#0f3f86]" strokeWidth={1.8} />
+          <button key={key} onClick={() => navigate(to)} className="press glass-strong service-tile flex min-h-[116px] items-center gap-4 rounded-2xl px-5 text-left">
+            <div className="grid size-[56px] shrink-0 place-items-center rounded-xl service-icon">
+              <Icon className="size-7 text-[#c5dfff]" strokeWidth={1.8} />
             </div>
-            <div className="text-[24px] font-semibold leading-tight">{t(`nav.${key}`)}</div>
+            <div className="min-w-0"><div className="text-lg font-semibold leading-tight">{t(`nav.${key}`)}</div><div className="mt-2 text-sm leading-snug text-[#c5dfff]">{descriptions[key][lang === "mn" ? 0 : 1]}</div></div>
           </button>
         ))}
       </div>
@@ -124,7 +129,7 @@ export default function HomePage() {
               <li key={o.id}>
                 <button onClick={() => navigate(`/opportunities/${o.id}`)} className="press flex w-full items-center justify-between gap-4 py-3 text-left">
                   <span className="text-xl font-medium leading-snug">{pick(o, 'title', lang).text}</span>
-                  <span className="shrink-0 rounded-full bg-white px-4 py-1.5 text-base font-semibold tabular-nums text-[#0f3f86]">
+                  <span className={cn("shrink-0 rounded-full px-4 py-1.5 text-base font-semibold tabular-nums", daysUntil(o.deadline!, now) <= 7 ? "bg-amber-100 text-amber-900" : "bg-emerald-100 text-emerald-900")}>
                     {t('common.daysLeft', { count: daysUntil(o.deadline!, now) })}
                   </span>
                 </button>

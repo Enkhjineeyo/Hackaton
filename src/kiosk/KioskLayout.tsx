@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, HelpCircle, Home, Search, Wifi, WifiOff } from 'lucide-react';
 import { useLang } from '@/i18n';
@@ -89,17 +89,17 @@ function Shell() {
     <div className="kiosk kiosk-bg min-h-screen">
     {/* Portrait kiosk column (1080 px wide). On a landscape monitor it stays centred as a vertical screen. */}
     <div className="relative mx-auto flex min-h-screen w-full max-w-[1080px] flex-col">
-      {isDevMode && <div className="bg-amber-400/95 py-1 text-center text-sm font-semibold text-amber-950">{t('app.devMode')}</div>}
-      <header className="px-10 pt-8">
+      {isDevMode && <div className="bg-[#1b2940] py-1 text-center text-xs font-semibold text-[#c5dfff]">{t('app.devMode')}</div>}
+      <header className="px-4 pt-6 sm:px-8">
         <div className="flex items-center justify-between gap-6">
           <button onClick={resetSession} className="text-left">
             <Logo />
           </button>
-          <LangSwitch />
+          <div className="flex flex-wrap items-center justify-end gap-2"><LangSwitch /><button onClick={() => navigate("/admin")} className="glass rounded-xl px-4 py-3 text-sm font-semibold text-white">⚙ Admin</button></div>
         </div>
         <div className="mt-7 flex items-end justify-between border-y border-white/15 py-5">
           <div className="leading-none">
-            <div className="text-[88px] font-extralight tabular-nums tracking-tight">{clock.time}</div>
+            <div className="text-[56px] sm:text-[72px] font-extralight tabular-nums tracking-tight">{clock.time}</div>
           </div>
           <div className="pb-2 text-right">
             <div className="text-2xl font-medium capitalize text-white/85">{clock.date}</div>
@@ -113,11 +113,11 @@ function Shell() {
 
       {!online && <div className="mx-10 mt-3 rounded-2xl bg-red-500/90 py-3 text-center text-lg font-semibold">{t('common.networkError')}</div>}
 
-      <main key={sessionKey} className="flex-1 px-10 py-7 pb-40">
+      <main key={sessionKey} className="flex-1 px-4 py-5 pb-40 sm:px-8">
         <Outlet />
       </main>
 
-      <nav className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[1080px] -translate-x-1/2 items-center justify-between gap-4 border-t border-white/15 bg-[#0b2a5c]/90 px-10 pb-7 pt-5 backdrop-blur-xl">
+      <nav className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[1080px] -translate-x-1/2 items-center justify-between gap-4 border-t border-white/15 bg-[#111b2e]/95 px-4 pb-5 pt-4 sm:px-8 backdrop-blur-xl">
         <div className="flex gap-3">
           <button className={cn(navBtn, atHome && 'opacity-60')} onClick={() => navigate('/')}>
             <Home className="size-6" /> {t('common.home')}
@@ -178,19 +178,76 @@ export function PageTitle({ icon, title, subtitle, right }: { icon?: React.React
   );
 }
 
-/** Big segmented filter used across kiosk pages */
+/**
+ * Filter "bubbles" used across kiosk pages: always one row. Overflowing options scroll sideways
+ * (with edge fades), and a highlight bubble glides to the selected option, which is scrolled into view.
+ */
 export function Chips<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[] }) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+  const [edges, setEdges] = useState({ start: false, end: false });
+
+  const measureEdges = useCallback(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    setEdges({ start: el.scrollLeft > 4, end: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  }, []);
+
+  useLayoutEffect(() => {
+    const el = rowRef.current;
+    const btn = el?.querySelector<HTMLButtonElement>(`[data-value="${CSS.escape(value)}"]`);
+    if (!el || !btn) return setPill(null);
+    setPill({ left: btn.offsetLeft, width: btn.offsetWidth });
+    const target = btn.offsetLeft - (el.clientWidth - btn.offsetWidth) / 2;
+    el.scrollTo?.({ left: Math.max(0, target), behavior: 'smooth' });
+    measureEdges();
+  }, [value, options.length, measureEdges]);
+
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      measureEdges();
+      const btn = el.querySelector<HTMLButtonElement>(`[data-value="${CSS.escape(value)}"]`);
+      if (btn) setPill({ left: btn.offsetLeft, width: btn.offsetWidth });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [value, measureEdges]);
+
+  const mask = edges.start && edges.end
+    ? 'linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent)'
+    : edges.end ? 'linear-gradient(90deg, #000 calc(100% - 56px), transparent)'
+    : edges.start ? 'linear-gradient(90deg, transparent, #000 56px)' : undefined;
+
   return (
-    <div className="flex flex-wrap gap-2">
-      {options.map((o) => (
-        <button
-          key={o.value}
-          onClick={() => onChange(o.value)}
-          className={cn('press h-12 rounded-full px-5 text-lg font-medium', value === o.value ? 'bg-white text-[#0f3f86]' : 'glass text-white/85')}
-        >
-          {o.label}
-        </button>
-      ))}
+    <div
+      ref={rowRef}
+      onScroll={measureEdges}
+      className="chip-row relative flex max-w-full gap-2 overflow-x-auto rounded-full p-1"
+      style={{ maskImage: mask, WebkitMaskImage: mask }}
+    >
+      {pill && (
+        <span
+          aria-hidden
+          className="chip-pill absolute top-1 bottom-1 rounded-full"
+          style={{ left: pill.left, width: pill.width }}
+        />
+      )}
+      {options.map((o) => {
+        const active = value === o.value;
+        return (
+          <button
+            key={o.value}
+            data-value={o.value}
+            aria-pressed={active}
+            onClick={() => onChange(o.value)}
+            className={cn('press relative z-10 h-12 shrink-0 whitespace-nowrap rounded-full px-5 text-lg font-medium transition-colors duration-300', active ? 'text-[#0b1220]' : 'chip-idle text-white/85')}
+          >
+            {o.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

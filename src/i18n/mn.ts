@@ -34,6 +34,7 @@ const mn = {
   teachers: { searchPlaceholder: 'Багшийн нэрээр хайх', courses: 'Заадаг хичээл', research: 'Судалгааны чиглэл', bio: 'Намтар', requestMeeting: 'Уулзах хүсэлт илгээх', instructors: 'Багш нар', courseList: 'Хичээлүүд', emailHidden: 'И-мэйл нийтэд нээлттэй биш', schedule: 'Хичээлийн хуваарь' },
   ann: { department: 'Тэнхим', academic: 'Сургалт', opportunity: 'Боломж', scholarship: 'Тэтгэлэг', internship: 'Дадлага', competition: 'Тэмцээн', event: 'Арга хэмжээ', deadline: 'Эцсийн хугацаа', admin: 'Захиргаа', register: 'Бүртгүүлэх', attachment: 'Хавсралт' },
   opp: {
+    active: 'Идэвхтэй боломжууд',
     scholarship: 'Тэтгэлэг', internship: 'Дадлага', exchange: 'Солилцоо', job: 'Ажлын байр', competition: 'Тэмцээн', hackathon: 'Хакатон', conference: 'Хурал', seminar: 'Семинар', workshop: 'Сургалт', event: 'Арга хэмжээ',
     domestic: 'Дотоод', international: 'Гадаад', organization: 'Байгууллага', eligibility: 'Шалгуур', funding: 'Санхүүжилт', requiredDocs: 'Бүрдүүлэх материал', location: 'Байршил', contact: 'Холбоо барих', applyForm: 'Бүртгэлийн маягт бөглөх', applyLink: 'Бүртгүүлэх холбоос',
   },

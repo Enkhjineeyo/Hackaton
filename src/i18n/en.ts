@@ -35,6 +35,7 @@ const en: Dict = {
   teachers: { searchPlaceholder: 'Search by instructor name', courses: 'Courses taught', research: 'Research interests', bio: 'Biography', requestMeeting: 'Request a meeting', instructors: 'Instructors', courseList: 'Courses', emailHidden: 'Email not public', schedule: 'Teaching schedule' },
   ann: { department: 'Department', academic: 'Academic', opportunity: 'Opportunity', scholarship: 'Scholarship', internship: 'Internship', competition: 'Competition', event: 'Event', deadline: 'Deadline', admin: 'Administrative', register: 'Register', attachment: 'Attachment' },
   opp: {
+    active: 'Active opportunities',
     scholarship: 'Scholarship', internship: 'Internship', exchange: 'Exchange', job: 'Job', competition: 'Competition', hackathon: 'Hackathon', conference: 'Conference', seminar: 'Seminar', workshop: 'Workshop', event: 'Event',
     domestic: 'Domestic', international: 'International', organization: 'Organization', eligibility: 'Eligibility', funding: 'Funding', requiredDocs: 'Required documents', location: 'Location', contact: 'Contact', applyForm: 'Fill in application form', applyLink: 'Application link',
   },

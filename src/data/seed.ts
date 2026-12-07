@@ -199,8 +199,8 @@ export function buildSeed(now = new Date()): Seed {
     },
     {
       id: ID.opp(4), type: 'competition', scope: 'domestic', title_mn: 'Өгөгдлийн шинжилгээний олимпиад (Демо)', title_en: 'Data Analytics Olympiad (Demo)',
-      organization: 'Демо холбоо', description_mn: 'Оюутны багийн тэмцээн.', description_en: 'Student team competition.', eligibility_mn: null, eligibility_en: null,
-      funding_mn: null, funding_en: null, required_docs_mn: null, required_docs_en: null, deadline: iso(addDays(now, -3)), start_date: null, end_date: null,
+      organization: 'Демо холбоо', description_mn: 'Оюутны багийн тэмцээн. Өгөгдөл цэвэрлэх, дүрслэх, дүгнэлт танилцуулах даалгавартай. Бүртгүүлэхээс өмнө удирдамжтай танилцана уу.', description_en: 'Student team competition.', eligibility_mn: null, eligibility_en: null,
+      funding_mn: null, funding_en: null, required_docs_mn: null, required_docs_en: null, deadline: iso(addDays(now, 10)), start_date: null, end_date: null,
       location: null, guideline_file_id: ID.file(4), application_url: null, form_id: null, contact: null, status: 'published',
     },
     ...([
