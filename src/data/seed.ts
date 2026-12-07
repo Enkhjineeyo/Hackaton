@@ -32,61 +32,70 @@ function addDays(base: Date, days: number) {
 }
 
 export function buildSeed(now = new Date()): Seed {
-  const instructors: SeedRow<'instructors'>[] = [
-    ['Б. Болд (Демо)', 'B. Bold (Demo)', 'Тэнхимийн эрхлэгч, доктор (Ph.D)', 'Head of Department, Ph.D', 'head', 'Мэдээллийн систем', 'Information Systems', 'b.bold.demo@example.com', true],
-    ['Д. Сарнай (Демо)', 'D. Sarnai (Demo)', 'Дэд профессор', 'Associate Professor', 'academic', 'Өгөгдлийн сан, BI', 'Databases, BI', 'sarnai.demo@example.com', true],
-    ['Г. Тэмүүлэн (Демо)', 'G. Temuulen (Demo)', 'Ахлах багш', 'Senior Lecturer', 'academic', 'Програм хангамжийн инженерчлэл', 'Software Engineering', 'temuulen.demo@example.com', false],
-    ['Н. Номин (Демо)', null, 'Багш', 'Lecturer', 'academic', 'Кибер аюулгүй байдал', 'Cyber Security', 'nomin.demo@example.com', true],
-    ['Э. Анар (Демо)', 'E. Anar (Demo)', 'Багш', 'Lecturer', 'academic', 'Бизнес процесс, ERP', 'Business Process, ERP', 'anar.demo@example.com', true],
-    ['С. Отгон (Демо)', 'S. Otgon (Demo)', 'Тэнхимийн арга зүйч', 'Department Coordinator', 'administrative', null, null, 'otgon.demo@example.com', true],
-  ].map(([mn, en, tmn, ten, st, smn, sen, email, pub], i) => ({
+  // Instructors: verified data from the ISM Digital Museum project (source: ufe.edu.mn/employee/ID).
+  // Positions, emails, offices and photos were not in that source — fill them in from Admin.
+  const T: [string, string | null, string | null, string | null, string][] = [
+    ['Н.Саранчимэг', 'СЭЗДС (2007–2011) Мэдээллийн системийн менежмент, бакалавр; МУИС (2011–2013) Мэдээллийн систем, магистр', 'Бизнес процесс загварчлал, өгөгдлийн шинжилгээ, бизнес шинжилгээ', null, 'https://ufe.edu.mn/employee/95'],
+    ['Ш.Ганболд', 'МУБИС (1997–2000) Мэдээлэл зүйн багш, бакалавр; МУБИС (2000–2002) Компьютерийн шинжлэх ухааны магистр', 'Боловсролын хүртээмж, насанд хүрэгсдийн боловсрол, жижиг дунд бизнесийн санхүүжилт', null, 'https://ufe.edu.mn/employee/97'],
+    ['Д.Анхтуяа', 'МУИС (1994) математикч; СЭЗДС (1998) бизнесийн удирдлага; Хандонг глобаль их сургууль (2002) бизнесийн удирдлагын магистр', 'Боловсрол судлал, мэдээллийн технологийг сургалтад ашиглах боломжууд', '2018 MNCEA-ийн шинжээч; 2025 ACQUIN-ийн шинжээч', 'https://ufe.edu.mn/employee/18'],
+    ['Ц.Гүндэгмаа', 'МУБИС (2000–2004) Мэдээлэл зүйн багш, бакалавр; СЭЗИС (2008–2010) Бизнесийн удирдлага, магистр', 'Өгөгдөл олборлолт, өгөгдөл боловсруулах технологи, дээд боловсролын өгөгдлийн шинжилгээ', '2014 онд Монгол улсын мэргэшсэн инженерийн зэрэг', 'https://ufe.edu.mn/employee/98'],
+    ['Л.Эрдэнэсайхан', 'МУБИС (2002–2006) бакалавр; МУБИС (2006–2008) магистр; Токүшима их сургууль (2011–2016) Doctor of Engineering', 'Өгөгдөл олборлолт, өгөгдлийн шинжилгээ, хүн ба компьютерийн харилцаа, UX дизайн', null, 'https://ufe.edu.mn/employee/100'],
+    ['Г.Эрдэнэцэцэг', 'СЭЗДС (2008–2012) бакалавр; СЭЗДС (2012–2014) Бизнесийн удирдлага, магистр', 'Өгөгдлийн шинжилгээ, дата аналитик, дижитал шилжилт', 'Мэдээллийн технологийн инженерийн паспорт сертификат, 2014, ITPEC', 'https://ufe.edu.mn/employee/101'],
+    ['Б.Бат-Оргил', null, null, null, 'https://ufe.edu.mn/employee/96'],
+    ['Д.Хулан', 'СЭЗДС (2009–2013) бакалавр; ШУТИС (2014–2016) магистр', 'Хиймэл оюун, өгөгдлийн шинжилгээ, машин сургалт', 'Omdena: Жуниор машин сургалтын инженерийн сургалт', 'https://ufe.edu.mn/employee/454'],
+    ['Н.Хөгжилт', 'БНХАУ-ын Үндэсний их сургууль Электроникийн инженерийн бакалавр (2003); ХААИС магистр (2025)', 'Машин сургалт, өгөгдлийн шинжилгээ, хиймэл оюун', null, 'https://ufe.edu.mn/employee/411'],
+    ['Б.Гэрэлтцолмон', 'СЭЗДС (2008–2012) бакалавр; МУИС (2014–2016) Банк санхүү, магистр', 'Бизнес шинжилгээ, системийн шинжилгээ, өгөгдлийн шинжилгээ', 'IIBA байгууллагын гишүүн', 'https://ufe.edu.mn/employee/526'],
+  ];
+  const instructors: SeedRow<'instructors'>[] = T.map(([name, edu, research, cert], i) => ({
     id: ID.instructor(i + 1),
-    full_name_mn: mn as string,
-    full_name_en: en as string | null,
-    title_mn: tmn as string,
-    title_en: ten as string,
-    staff_type: st as 'head' | 'academic' | 'administrative',
-    specialization_mn: smn as string | null,
-    specialization_en: sen as string | null,
-    bio_mn: 'Энэ бол демо намтар. Тэнхимийн албан ёсны мэдээллээр солино.',
-    bio_en: i === 3 ? null : 'This is a demo biography to be replaced with official information.',
-    research_mn: smn as string | null,
-    research_en: sen as string | null,
-    office: `${300 + i + 10} тоот`,
-    office_hours: i % 2 ? 'Мя, Ба 14:00–16:00' : 'Да, Лх 10:00–12:00',
-    email: email as string,
-    email_public: pub as boolean,
+    full_name_mn: name,
+    full_name_en: null,
+    title_mn: '',
+    title_en: null,
+    staff_type: 'academic',
+    specialization_mn: research ? research.split(',')[0].trim() : null,
+    specialization_en: null,
+    bio_mn: [edu && `Боловсрол: ${edu}`, cert && `Сертификат: ${cert}`].filter(Boolean).join('\n') || null,
+    bio_en: null,
+    research_mn: research,
+    research_en: null,
+    office: null,
+    office_hours: null,
+    email: null,
+    email_public: false,
     photo_url: null,
     active: true,
   }));
 
-  const courseDefs: [string, string, string, number][] = [
-    ['ISM201', 'Өгөгдлийн сангийн систем', 'Database Systems', 2],
-    ['ISM305', 'Мэдээллийн системийн шинжилгээ', 'Information Systems Analysis', 1],
-    ['ISM310', 'Веб програмчлал', 'Web Programming', 3],
-    ['ISM320', 'Мэдээллийн аюулгүй байдал', 'Information Security', 4],
-    ['ISM330', 'ERP систем', 'ERP Systems', 5],
-    ['ISM410', 'Бизнес оюун ухаан', 'Business Intelligence', 2],
-    ['ISM215', 'Програмчлалын үндэс', 'Fundamentals of Programming', 3],
+  // Courses: from online.ufe.edu.mn (via the ISM Digital Museum project). Instructor links unknown.
+  const courseDefs: [string, string, string | null][] = [ // [code, name_mn, unused]
+    ['SWM231', 'Мобайл программчлал', 'Mobile Programming'],
+    ['WEB231', 'Веб дизайн', 'Web Design'],
+    ['CGR220', 'Хэрэглэгчийн туршлагын дизайны үндэс', null],
+    ['CGR221', 'График дизайн', 'Graphic Design'],
+    ['DBM221', 'Өгөгдлийн сангийн удирдлага', null],
+    ['ISA231', 'IT Infrastructure', 'IT Infrastructure'],
+    ['ISM435', 'Мэдээллийн системийн аудит', null],
   ];
-  const courses: SeedRow<'courses'>[] = courseDefs.map(([code, mn, en, ins], i) => ({
+  const courses: SeedRow<'courses'>[] = courseDefs.map(([code, mn], i) => ({
     id: ID.course(i + 1),
     code,
     name_mn: mn,
-    name_en: en,
-    description_mn: `${mn} хичээлийн демо тайлбар.`,
-    description_en: `Demo description for ${en}.`,
-    level: code[3] === '4' ? 'Бакалавр 4' : code[3] === '3' ? 'Бакалавр 3' : 'Бакалавр 2',
-    semester: '2026 Намар',
-    instructor_id: ID.instructor(ins),
-    materials_url: null,
+    // English names are not invented: only names that are already English are set
+    name_en: /^[A-Za-z ]+$/.test(mn) ? mn : null,
+    description_mn: null,
+    description_en: null,
+    level: null,
+    semester: null,
+    instructor_id: null,
+    materials_url: 'https://online.ufe.edu.mn/course/index.php?categoryid=20&lang=mn',
   }));
 
   const classrooms: SeedRow<'classrooms'>[] = ['301', '302', '303', '304', '305', '306'].map((code, i) => ({
     id: ID.room(i + 1),
     code,
-    name_mn: i === 4 ? 'Компьютерийн лаборатори' : 'Лекцийн танхим',
-    name_en: i === 4 ? 'Computer Lab' : 'Lecture Room',
+    name_mn: i === 4 ? 'Компьютерийн лаборатори (демо)' : 'Лекцийн танхим (демо)',
+    name_en: i === 4 ? 'Computer Lab (demo)' : 'Lecture Room (demo)',
     floor: 3,
     capacity: i === 4 ? 30 : 60,
     unavailable: i === 5,
@@ -129,24 +138,44 @@ export function buildSeed(now = new Date()): Seed {
     { id: ID.file(3), title_mn: 'ISMD Hackathon 2026 удирдамж (Демо)', title_en: 'ISMD Hackathon 2026 Guideline (Demo)', category: 'guideline_competition', url: '/demo-docs/competition-guideline-demo.pdf' },
     { id: ID.file(4), title_mn: 'Өгөгдлийн шинжилгээний олимпиад (Демо)', title_en: 'Data Analytics Olympiad (Demo)', category: 'guideline_competition', url: '/demo-docs/competition-guideline-demo.pdf' },
     { id: ID.file(5), title_mn: 'Батлагдаагүй ноорог баримт', title_en: 'Unapproved draft', category: 'guideline_competition', url: '/demo-docs/competition-guideline-demo.pdf', public_approved: false },
+    ...[
+      ['Нөхөрлөл өдөрлөг 2022', 'nohorlol-2022'], ['All of us ISM Workshop 2023', 'workshop-2023'], ['Friendship Sports Day', 'sports-day'],
+      ['ISMD Networking Day 2024', 'networking-day-2024'], ['ISM Alumni Network', 'alumni-network'], ['Halloween өдөрлөг', 'halloween'],
+      ['Тэнхимийн оюутнууд', 'img4'], ['Өдөрлөгийн дурсамж', 'welcome-night'], ['Нөхөрлөл спорт өдөрлөг 2026', 'sports-2026'], ['The Last Login 2026', 'last-login-2026'],
+    ].map(([title, f], i) => ({ id: ID.file(20 + i), title_mn: title, title_en: null, category: 'gallery', url: `/events/${f}.jpg`, mime_type: 'image/jpeg' })),
   ].map((f) => ({
     description: null, storage_path: null, mime_type: 'application/pdf', public_approved: true, status: 'active' as const, ...f,
   })) as SeedRow<'media_files'>[];
 
-  const ann = (n: number, category: SeedRow<'announcements'>['category'], title_mn: string, title_en: string | null, summary_mn: string, summary_en: string | null, extra: Partial<SeedRow<'announcements'>> = {}): SeedRow<'announcements'> => ({
-    id: ID.ann(n), category, title_mn, title_en, summary_mn, summary_en,
-    body_mn: `${summary_mn}\n\nЭнэ бол демо зарлал. Тэнхимийн албан ёсны мэдээллээр солино уу.`,
-    body_en: title_en ? `${summary_en}\n\nThis is a demo announcement.` : null,
-    cover_url: null, attachment_file_id: null, registration_url: null,
-    publish_at: iso(addDays(now, -n)), expires_at: iso(addDays(now, 30)), status: 'published', important: false, ...extra,
-  });
-  const announcements: SeedRow<'announcements'>[] = [
-    ann(1, 'deadline', 'Улирлын шалгалтын хуваарь гарлаа', 'Final exam schedule released', 'Намрын улирлын шалгалт 12-р сарын 22-нд эхэлнэ.', 'Fall final exams start on December 22.', { important: true }),
-    ann(2, 'competition', 'ISMD Hackathon 2026 бүртгэл эхэллээ', 'ISMD Hackathon 2026 registration open', '3 хүртэлх гишүүнтэй баг бүртгүүлнэ.', 'Teams of up to 3 members can register.', { attachment_file_id: ID.file(3) }),
-    ann(3, 'internship', 'Мэргэжлийн дадлагын байгууллагын жагсаалт', null, '2026 оны дадлагын байгууллагын жагсаалт шинэчлэгдлээ.', null),
-    ann(4, 'event', 'Салбарын мэргэжилтнүүдтэй уулзалт', 'Industry meetup', 'Баасан гарагт 16:00 цагт 301 тоотод.', 'Friday 16:00 in room 301.'),
-    ann(5, 'department', 'Хуучирсан зарлал (архивлагдах ёстой)', 'Expired notice', 'Энэ зарлалын хугацаа дууссан.', 'This one is expired.', { expires_at: iso(addDays(now, -1)) }),
+  // Department news: real ISMD department events (source: ISM Digital Museum project / instagram.com/ufe_ismd)
+  type Ev = [string, string | null, string | null, string, string | null, string];
+  const EV: Ev[] = [
+    ['The Last Login ISMD — Networking Event', '2026-10-30', '4C, СЭЗИС', '2026.10.30, 14:00–17:00. Хөтөлбөр: Lecture, Communication, Catering, Games. Оролцооны төлбөр 5K.', '/events/last-login-2026.jpg', 'https://www.instagram.com/ism_last_login/'],
+    ['Нөхөрлөл спорт өдөрлөг — 2026 хавар', '2026-04-18', 'СЭЗИС-ийн спорт заал', 'Мэдээллийн систем хөтөлбөрийн спорт өдөрлөг. Тэмцээний төрлүүд: гар бөмбөг, буухиа тэмцээн. Үе үеийн багш нар, одоогийн болон төгсөгч оюутнууд оролцов.', '/events/sports-2026.jpg', 'https://www.instagram.com/ufe_ismd/'],
+    ['ISM Alumni Network Event', null, 'Зүүн 4 зам, Батхаан центр 1 давхар, Maximus Irish Caupona', 'ISM төгсөгчдийн сүлжээг бэхжүүлэх уулзалт. 4-р сарын 06, 20:00 цагт.', '/events/alumni-network.jpg', 'https://www.instagram.com/ufe_ismd/'],
+    ['ISMD Networking Day — 2024 намар', '2024-11-09', 'Goo Terelj Resort', 'Unite, Learn, and Grow together! Багт хуваагдах, илтгэл хэлэлцүүлэг, icebreaking тоглоом, 1 болон 2-р курсын урлагийн мэндчилгээ, галын наадам.', '/events/networking-day-2024.jpg', 'https://www.instagram.com/ufe_ismd/'],
+    ['Намрын өдөрлөг — 2023 (All of us ISM Workshop)', '2023-11-11', null, '2023 оны намрын өдөрлөг. "All of us ISM Workshop" нэртэй бүлгийн үйл ажиллагаа явагдсан.', '/events/workshop-2023.jpg', 'https://www.instagram.com/ufe_ismd/'],
+    ['Нөхөрлөл өдөрлөг — 2022 намар', '2022-10-09', 'Mon Resort', 'Тэнхимийн анхны жилийн өдөрлөг. Тэнхимийн оюутан, багш нарыг нэгтгэх зорилготой.', '/events/nohorlol-2022.jpg', 'https://www.instagram.com/ufe_ismd/'],
   ];
+  const announcements: SeedRow<'announcements'>[] = EV.map(([title, date, place, body, cover, src], i) => ({
+    id: ID.ann(i + 1),
+    category: 'event',
+    title_mn: title,
+    title_en: null,
+    summary_mn: [date, place].filter(Boolean).join(' · ') || null,
+    summary_en: null,
+    body_mn: `${body}${place ? `\n\nБайршил: ${place}` : ''}\nЭх сурвалж: ${src}`,
+    body_en: null,
+    cover_url: cover,
+    attachment_file_id: null,
+    registration_url: null,
+    publish_at: date ? `${date}T00:00:00+08:00` : iso(addDays(now, -400)),
+    expires_at: null,
+    status: 'published',
+    important: i === 0,
+  }));
+  // one unpublished draft, so RLS / filtering can be verified
+  announcements.push({ ...announcements[0], id: ID.ann(99), title_mn: 'Ноорог мэдээ (нийтлэгдээгүй)', status: 'draft', important: false, cover_url: null });
 
   const opportunities: SeedRow<'opportunities'>[] = [
     {
@@ -174,15 +203,26 @@ export function buildSeed(now = new Date()): Seed {
       funding_mn: null, funding_en: null, required_docs_mn: null, required_docs_en: null, deadline: iso(addDays(now, -3)), start_date: null, end_date: null,
       location: null, guideline_file_id: ID.file(4), application_url: null, form_id: null, contact: null, status: 'published',
     },
+    ...([
+      ['Data Analysis: Power BI, Excel сургалт', '2026-04-12', 'UFE Training-д бүртгэгдсэн сургалт. Хугацаа: 2026 оны 4-р сарын 12–26.'],
+      ['Өгөгдөлд суурилсан шийдвэр гаргалт + AI', '2026-06-18', 'UFE Training-д бүртгэгдсэн сургалт. Хугацаа: 2026 оны 6-р сарын 18–19.'],
+      ['Бизнес процесс загварчлал (BPMN 2.0)', null, 'BPMN 2.0, процесс шинжилгээ, автоматжуулалтын сургалт.'],
+    ] as [string, string | null, string][]).map(([title, date, d], i): SeedRow<'opportunities'> => ({
+      id: ID.opp(10 + i), type: 'workshop', scope: 'domestic', title_mn: title, title_en: null,
+      organization: 'Мэдээллийн системийн менежментийн тэнхим', description_mn: d, description_en: null,
+      eligibility_mn: null, eligibility_en: null, funding_mn: null, funding_en: null, required_docs_mn: null, required_docs_en: null,
+      deadline: date ? `${date}T09:00:00+08:00` : null, start_date: date, end_date: null, location: null, guideline_file_id: null,
+      application_url: 'https://training.ufe.edu.mn/', form_id: null, contact: null, status: 'published',
+    })),
   ];
 
-  const dept: [SeedRow<'department_content'>['section'], string, string, string, string][] = [
-    ['about', 'Тэнхимийн танилцуулга', 'About the Department', 'Мэдээллийн системийн менежментийн тэнхим (ISMD) нь СЭЗИС-ийн бүрэлдэхүүнд багтдаг. (Демо текст — албан ёсны мэдээллээр солино.)', 'The Information Systems Management Department (ISMD) is part of UFE. (Demo text — replace with official content.)'],
-    ['vision', 'Алсын хараа, эрхэм зорилго', 'Vision & Mission', 'Демо: Бизнес ба технологийг холбосон мэргэжилтэн бэлтгэх.', 'Demo: Educating professionals who connect business and technology.'],
-    ['programs', 'Хөтөлбөрүүд', 'Academic Programs', 'Демо: Бакалавр — Мэдээллийн систем; Магистр — Мэдээллийн системийн менежмент.', 'Demo: B.Sc. Information Systems; M.Sc. Information Systems Management.'],
-    ['student_life', 'Оюутны амьдрал', 'Student Life', 'Демо: Оюутны клубууд, хакатон, төсөл.', 'Demo: Student clubs, hackathons, projects.'],
-    ['contact', 'Холбоо барих', 'Contact', 'Демо: СЭЗИС, 3 давхар, 310 тоот. Утас: 7000-0000', 'Demo: UFE, 3rd floor, room 310. Phone: 7000-0000'],
-    ['location', 'Байршил', 'Location', 'Демо: Тэнхимийн өрөө 3 давхарт, шатнаас баруун тийш.', 'Demo: Department office on the 3rd floor, right from the stairs.'],
+  const dept: [SeedRow<'department_content'>['section'], string, string | null, string, string | null][] = [
+    ['about', 'Мэргэжлийн танилцуулга', 'About the Major', 'Мэдээллийн систем мэргэжил нь бизнесийн үйл ажиллагаа болон мэдээллийн технологийг уялдуулан, байгууллагын мэдээллийг үр ашигтай боловсруулах, удирдах, систем хөгжүүлэх мэдлэг, ур чадвар эзэмшүүлэхэд чиглэнэ.', null],
+    ['programs', 'Хөтөлбөр', 'Program', 'Мэдээллийн систем (бакалавр). Мэргэжлийн индекс: 061303.\nСудлах чиглэлүүд: программчлал, өгөгдлийн сангийн удирдлага, веб ба мобайл хөгжүүлэлт, мэдээллийн технологийн дэд бүтэц, мэдээллийн системийн удирдлага ба аудит, UI/UX дизайн, өгөгдлийн шинжилгээ, хиймэл оюун ухаан.', null],
+    ['student_life', 'White Hats клуб', 'White Hats Club', 'Тэнхимийн оюутнуудын клуб. 2022 онд үүсгэн байгуулагдсан. Одоогийн тэргүүн: Б.Оюу.\nInstagram: instagram.com/ufe_whitehats', null],
+    ['history', 'Тэнхимийн өдөрлөгүүд', 'Department Days', 'Тэнхим 2022 оноос хойш жилд хоёр удаа (хавар, намар) өдөрлөг зохион байгуулдаг: Нөхөрлөл өдөрлөг (2022), All of us ISM Workshop (2023), Friendship Sports Day (2024), ISMD Networking Day (2024), IT Power Play (2025), Нөхөрлөл спорт өдөрлөг (2026), The Last Login ISMD (2026).', null],
+    ['achievements', 'Оюутны бүтээлүүд', 'Student Works', 'СЭЗИС-ийн бүтээлийн санд (repository.ufe.edu.mn) бүртгэгдсэн бүтээлүүд:\n• Хиймэл оюунт чатбот агент хөгжүүлэх (2025)\n• Мэргэжил сургалт үйлдвэрлэлийн төвийн дадлага удирдагч багшийн систем (2024)\n• Ногоон технологи: Цахим хог хаягдлын менежментийн өнөөгийн байдал, сайжруулах арга зам (2025)', null],
+    ['contact', 'Холбоо барих', 'Contact', 'СЭЗИС — Мэдээллийн системийн менежментийн тэнхим\nТэнхимийн хуудас: ufe.edu.mn/c/76\nInstagram: instagram.com/ufe_ismd\nFacebook: ISMD хуудас', null],
   ];
   const department_content: SeedRow<'department_content'>[] = dept.map(([section, tmn, ten, bmn, ben], i) => ({
     id: ID.dept(i + 1), section, title_mn: tmn, title_en: ten, body_mn: bmn, body_en: ben, image_url: null, sort_order: i, published: true,
@@ -271,7 +311,7 @@ export function buildSeed(now = new Date()): Seed {
 
   const today = new Date(now.getTime() + 8 * 3_600_000).toISOString().slice(0, 10);
   const schedule_exceptions: SeedRow<'schedule_exceptions'>[] = [
-    { id: ID.exc(1), date: today, kind: 'one_time_class', classroom_id: ID.room(4), schedule_id: null, course_id: ID.course(6), instructor_id: ID.instructor(2), start_time: '17:00', end_time: '18:30', note_mn: 'Нөхөх хичээл (демо)', note_en: 'Make-up class (demo)' },
+    { id: ID.exc(1), date: today, kind: 'one_time_class', classroom_id: ID.room(4), schedule_id: null, course_id: ID.course(6), instructor_id: null, start_time: '17:00', end_time: '18:30', note_mn: 'Нөхөх хичээл (демо)', note_en: 'Make-up class (demo)' },
   ];
 
   return {

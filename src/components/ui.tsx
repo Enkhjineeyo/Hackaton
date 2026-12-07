@@ -93,6 +93,7 @@ export function ErrorState({ onRetry, message }: { onRetry?: () => void; message
 export function Bi({ row, field, className, as: As = 'span', lang: forced }: { row: object; field: string; className?: string; as?: 'span' | 'p' | 'div' | 'h1' | 'h2' | 'h3'; lang?: Lang }) {
   const { lang: current, t } = useLang();
   const { text, fallback } = pick(row, field, forced ?? current);
+  if (!text) return null;
   return (
     <As className={cn(className, 'whitespace-pre-line')}>
       {text}

@@ -7,7 +7,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const BASE = process.argv[2] ?? 'http://localhost:5173';
 const SHOTS = process.argv[3] ?? null;
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, timezoneId: 'Europe/London' });
+const ctx = await browser.newContext({ viewport: { width: 1080, height: 1920 }, timezoneId: 'Europe/London' });
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
@@ -37,15 +37,17 @@ await shot('home-en');
 step('1. Language switch to English');
 
 await tap('Announcements & News');
-await page.getByText('Final exam schedule released').waitFor();
-await page.getByText('Final exam schedule released').click();
-await page.getByText('Fall final exams start').first().waitFor();
-step('2. Announcements');
+await page.getByText('The Last Login ISMD').first().waitFor();
+await shot('announcements');
+await page.getByText('The Last Login ISMD').first().click();
+await page.getByText('Catering').first().waitFor();
+step('2. Announcements (real department events)');
 await tap('Home');
 
 await tap('Teachers & Courses');
-await page.getByPlaceholder('Search by instructor name').fill('Sarnai');
-await page.getByText('D. Sarnai (Demo)').click();
+await shot('teachers');
+await page.getByPlaceholder('Search by instructor name').fill('Саранчимэг');
+await page.getByText('Н.Саранчимэг').first().click();
 await page.getByText('Request a meeting').waitFor();
 await shot('teacher-profile');
 step('3. Instructor search + profile');
@@ -64,6 +66,13 @@ await page.getByText('Winter Internship Program (Demo)').click();
 await page.getByText('Open PDF').waitFor();
 await shot('opportunity');
 step('6. Internship opportunity with guideline');
+await tap('Home');
+
+await tap('Department Information');
+await page.getByRole('button', { name: 'Gallery' }).click();
+await page.locator('img[src^="/events/"]').first().waitFor();
+await shot('department-gallery');
+step('Department info + gallery (ISM Digital Museum photos)');
 await tap('Home');
 
 // 7. leave request
@@ -95,7 +104,7 @@ await shot('validation');
 await page.locator('#field-student_name').fill('Saraa');
 await page.locator('#field-student_id').fill('B221940002');
 await page.locator('#field-email').fill('saraa@example.com');
-await page.getByRole('button', { name: 'D. Sarnai (Demo)' }).click();
+await page.getByRole('button', { name: /Саранчимэг/ }).first().click();
 await page.locator('#field-preferred_date').fill('2026-12-12');
 await page.locator('#field-preferred_time').fill('14:00');
 await page.getByRole('button', { name: 'Thesis' }).click();

@@ -25,6 +25,16 @@ for (const f of readdirSync(dir).sort()) {
 await db.exec(readFileSync(new URL('../supabase/seed.sql', import.meta.url), 'utf8'));
 console.log('seeded');
 
+// supabase/setup.sql (the one-paste file for the SQL Editor) must also apply cleanly on an empty database
+{
+  const fresh = new PGlite();
+  await fresh.exec(stub);
+  try { await fresh.exec(readFileSync(new URL('../supabase/setup.sql', import.meta.url), 'utf8')); } catch (e: any) { console.error('setup.sql', e.message); process.exit(1); }
+  const n = await fresh.query<{ n: number }>('select count(*)::int as n from public.instructors');
+  console.log('setup.sql applied on an empty database,', n.rows[0].n, 'instructors');
+  await fresh.close();
+}
+
 const as = async (role: string, sub: string | null, sql: string) => {
   await db.exec(`reset role; select set_config('request.jwt.claim.sub', '${sub ?? ''}', false); set role ${role};`);
   try {
@@ -47,11 +57,12 @@ assert((await as('anon', null, 'select * from public.student_requests')).length 
 let blocked = false;
 try { await as('anon', null, `insert into public.student_requests (public_id, form_id, kind, idempotency_key) values ('x', '80000000-0000-4000-8000-000000000001', 'leave', 'k2')`); } catch { blocked = true; }
 assert(blocked, 'anon cannot insert requests directly');
-assert((await as('anon', null, `select * from public.announcements`)).length === 4, 'anon sees only published, non-expired announcements');
+assert((await as('anon', null, `select * from public.announcements where status <> 'published'`)).length === 0 && (await as('anon', null, `select * from public.announcements`)).length === 6, 'anon sees only published announcements');
 assert((await as('anon', null, `select * from public.instructors`)).length === 0, 'anon cannot read raw instructors table');
+await db.exec(`update public.instructors set email = 'private@example.com', email_public = false where full_name_mn = 'Ш.Ганболд'`);
 const pub = await as('anon', null, `select email, email_public from public.instructors_public`);
-assert(pub.length === 6 && pub.every((r: any) => r.email_public || r.email === null), 'public view hides non-approved emails');
-assert((await as('anon', null, `select * from public.media_files`)).length === 4, 'anon sees only approved files');
+assert(pub.length === 10 && pub.every((r: any) => r.email_public || r.email === null), 'public view hides non-approved emails');
+assert((await as('anon', null, `select * from public.media_files`)).length === 14, 'anon sees only approved files');
 assert((await as('anon', null, `select * from public.form_fields`)).length > 10, 'anon sees fields of active forms');
 
 const adminId = '00000000-0000-4000-8000-0000000000aa';

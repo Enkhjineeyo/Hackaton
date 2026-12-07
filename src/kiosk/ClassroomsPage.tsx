@@ -84,7 +84,7 @@ export default function ClassroomsPage() {
       {data.isError ? <ErrorState onRetry={data.refetch} /> : data.isLoading || !states ? <Spinner /> : (
         <>
           {tab === 'rooms' && (
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 gap-4">
               {states.map((s) => <RoomCard key={s.classroom.id} state={s} />)}
             </div>
           )}
@@ -101,7 +101,7 @@ export default function ClassroomsPage() {
             </div>
           )}
           {tab === 'weekly' && (
-            <div className="grid grid-cols-6 gap-3">
+            <div className="grid grid-cols-3 gap-3">
               {[1, 2, 3, 4, 5, 6].map((d) => (
                 <Card key={d} className={cn('p-3', d === local.weekday && 'ring-2 ring-accent')}>
                   <h3 className="mb-2 text-center text-lg font-semibold text-slate-900">{t(`days.${d}`)}</h3>

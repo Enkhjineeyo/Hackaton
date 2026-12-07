@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { FORM_ICONS } from '@/components/icons';
-import { CheckCircle2, ClipboardList, MailCheck, MailWarning, Send, Lock } from 'lucide-react';
+import { CheckCircle2, ChevronRight, ClipboardList, MailCheck, MailWarning, Send, Lock } from 'lucide-react';
 import { useLang } from '@/i18n';
 import { usePublic } from '@/data/hooks';
 import { api, SubmitError, type SubmitResult } from '@/data';
@@ -22,14 +22,15 @@ function FormGrid({ forms }: { forms: Form[] }) {
   const { t, lang } = useLang();
   if (!forms.length) return <Empty text={t('form.noForms')} />;
   return (
-    <div className="grid grid-cols-3 gap-4">
-      {forms.map((f) => (
-        <button key={f.id} onClick={() => navigate(`/forms/${f.slug}`)} className="press flex h-56 flex-col justify-between rounded-[28px] bg-white p-6 text-left shadow-lg shadow-black/10">
-          <div className="grid size-16 place-items-center rounded-2xl bg-[#e8f0fb]"><FormIcon name={f.icon} className="size-8 text-[#0f3f86]" /></div>
-          <div>
-            <Bi row={f} field="title" as="h3" className="text-2xl font-semibold text-slate-900" />
-            {f.closes_at && <p className="mt-1 text-sm font-semibold text-amber-700">{t('form.deadline')}: {formatDateTime(f.closes_at, lang)}</p>}
+    <div className="overflow-hidden rounded-[28px] bg-white">
+      {forms.map((f, i) => (
+        <button key={f.id} onClick={() => navigate(`/forms/${f.slug}`)} className={`press flex w-full items-center gap-5 px-6 py-5 text-left ${i ? 'border-t border-slate-100' : ''}`}>
+          <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[#e8f0fb]"><FormIcon name={f.icon} className="size-8 text-[#0f3f86]" /></div>
+          <div className="min-w-0 flex-1">
+            <Bi row={f} field="title" as="h3" className="text-[22px] font-semibold text-slate-900" />
+            {f.closes_at && <p className="mt-1 text-base font-semibold text-amber-700">{t('form.deadline')}: {formatDateTime(f.closes_at, lang)}</p>}
           </div>
+          <ChevronRight className="size-6 shrink-0 text-slate-400" />
         </button>
       ))}
     </div>

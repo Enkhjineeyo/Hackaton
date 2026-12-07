@@ -37,7 +37,7 @@ export default function SearchPage() {
   const total = groups.reduce((n, [, h]) => n + h.length, 0);
 
   return (
-    <div className="fade-in mx-auto max-w-5xl">
+    <div className="fade-in">
       <div className="relative">
         <Search className="absolute left-5 top-1/2 size-8 -translate-y-1/2 text-accent" />
         <Input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('home.searchPlaceholder')} className="h-20 pl-16 text-2xl" />
@@ -48,7 +48,7 @@ export default function SearchPage() {
         {groups.filter(([, h]) => h.length).map(([key, hits]) => (
           <div key={key}>
             <h2 className="mb-2 text-xl font-semibold text-white">{t(`search.${key}`)} <span className="text-white/50">({hits.length})</span></h2>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-2">
               {hits.slice(0, 8).map((h) => (
                 <Card key={h.id} className="press p-0">
                   <button onClick={() => navigate(h.to)} className="w-full p-4 text-left">

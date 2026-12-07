@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { BookOpen, CalendarDays, GraduationCap, Mail, MapPin, Clock, Search, Send } from 'lucide-react';
+import { BookOpen, CalendarDays, ChevronRight, GraduationCap, Mail, MapPin, Clock, Search, Send } from 'lucide-react';
 import { useLang, pick } from '@/i18n';
 import { usePublic } from '@/data/hooks';
 import { Badge, Bi, Button, Card, Empty, ErrorState, Input, Spinner } from '@/components/ui';
@@ -56,15 +56,16 @@ export default function TeachersPage() {
             <Chips value={spec} onChange={setSpec} options={[{ value: 'all', label: t('common.all') }, ...specs.map(([v, l]) => ({ value: v, label: l }))]} />
           </div>
           {instructors.isError ? <ErrorState onRetry={() => instructors.refetch()} /> : instructors.isLoading ? <Spinner /> : filtered.length === 0 ? <Empty text={t('common.noResults')} /> : (
-            <div className="grid grid-cols-3 gap-4">
-              {filtered.map((i) => (
-                <button key={i.id} onClick={() => navigate(`/teachers/${i.id}`)} className="press flex items-center gap-4 rounded-[28px] bg-white p-5 text-left shadow-lg shadow-black/10">
-                  <Avatar ins={i} />
-                  <div className="min-w-0">
-                    <Bi row={i} field="full_name" className="block text-xl font-semibold text-slate-900" />
+            <div className="overflow-hidden rounded-[28px] bg-white">
+              {filtered.map((i, idx) => (
+                <button key={i.id} onClick={() => navigate(`/teachers/${i.id}`)} className={`press flex w-full items-center gap-5 px-6 py-4 text-left ${idx ? 'border-t border-slate-100' : ''}`}>
+                  <Avatar ins={i} size="size-16" />
+                  <div className="min-w-0 flex-1">
+                    <Bi row={i} field="full_name" className="block text-[22px] font-semibold text-slate-900" />
                     <Bi row={i} field="title" className="block text-slate-600" />
-                    {i.specialization_mn && <Badge tone="cyan" className="mt-2">{pick(i, 'specialization', lang).text}</Badge>}
+                    {i.specialization_mn && <span className="block truncate text-base text-slate-500">{pick(i, 'specialization', lang).text}</span>}
                   </div>
+                  <ChevronRight className="size-6 shrink-0 text-slate-400" />
                 </button>
               ))}
             </div>
@@ -73,7 +74,7 @@ export default function TeachersPage() {
       )}
       {tab === 'courses' && (
         courses.isLoading ? <Spinner /> : filteredCourses.length === 0 ? <Empty text={t('common.noResults')} /> : (
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             {filteredCourses.map((c) => {
               const ins = instructors.data?.find((i) => i.id === c.instructor_id);
               return (
@@ -114,11 +115,16 @@ export function TeacherDetailPage() {
   const meetingForm = forms.data?.find((f) => f.kind === 'meeting');
 
   return (
-    <div className="fade-in grid grid-cols-3 gap-6">
-      <Card className="p-8">
-        <Avatar ins={ins} size="size-40" />
-        <Bi row={ins} field="full_name" as="h1" className="mt-5 text-3xl font-semibold text-slate-900" />
-        <Bi row={ins} field="title" as="p" className="text-lg text-slate-600" />
+    <div className="fade-in space-y-5">
+      <Card className="rounded-[28px] p-8">
+        <div className="flex items-center gap-6">
+          <Avatar ins={ins} size="size-32" />
+          <div>
+            <Bi row={ins} field="full_name" as="h1" className="text-[36px] font-semibold leading-tight text-slate-900" />
+            <Bi row={ins} field="title" as="p" className="text-lg text-slate-600" />
+            {ins.specialization_mn && <Badge tone="cyan" className="mt-2 text-base">{pick(ins, 'specialization', lang).text}</Badge>}
+          </div>
+        </div>
         <div className="mt-6 space-y-3 text-lg">
           {ins.office && <div className="flex items-center gap-3"><MapPin className="size-6 text-accent" /> {ins.office}</div>}
           {ins.office_hours && <div className="flex items-center gap-3"><Clock className="size-6 text-accent" /> {ins.office_hours}</div>}
@@ -126,16 +132,18 @@ export function TeacherDetailPage() {
             <Mail className="size-6 text-accent" /> {ins.email ?? <span className="text-slate-400">{t('teachers.emailHidden')}</span>}
           </div>
         </div>
-        {meetingForm && (
-          <Button size="xl" variant="accent" className="mt-8 w-full" onClick={() => navigate(`/forms/${meetingForm.slug}?instructor=${ins.id}`)}>
-            <Send className="size-7" /> {t('teachers.requestMeeting')}
+        <div className="mt-8 grid grid-cols-2 gap-3">
+          {meetingForm && (
+            <Button size="xl" variant="accent" className="w-full" onClick={() => navigate(`/forms/${meetingForm.slug}?instructor=${ins.id}`)}>
+              <Send className="size-7" /> {t('teachers.requestMeeting')}
+            </Button>
+          )}
+          <Button size="xl" variant="outline" className="w-full" onClick={() => navigate(`/classrooms?tab=teacher&teacher=${ins.id}`)}>
+            <CalendarDays className="size-6" /> {t('teachers.schedule')}
           </Button>
-        )}
-        <Button size="lg" variant="outline" className="mt-3 w-full" onClick={() => navigate(`/classrooms?tab=teacher&teacher=${ins.id}`)}>
-          <CalendarDays className="size-6" /> {t('teachers.schedule')}
-        </Button>
+        </div>
       </Card>
-      <div className="col-span-2 space-y-5">
+      <div className="space-y-5">
         {ins.bio_mn && (
           <Card className="p-6">
             <h2 className="mb-2 text-xl font-semibold text-slate-900">{t('teachers.bio')}</h2>

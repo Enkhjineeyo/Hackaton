@@ -36,11 +36,22 @@ export function toMinutes(hhmm: string): number {
   return h * 60 + m;
 }
 
+const MN_WEEKDAYS = ['', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба', 'Ням'];
+
+/** Mongolian dates are built by hand: some kiosk browsers ship without Mongolian locale data. */
+function mnDate(d: Date, withTime: boolean, withWeekday = false): string {
+  const p = localParts(d);
+  const [y, m, day] = p.date.split('-');
+  const hm = `${String(Math.floor(p.minutes / 60)).padStart(2, '0')}:${String(p.minutes % 60).padStart(2, '0')}`;
+  return `${y}.${m}.${day}${withWeekday ? `, ${MN_WEEKDAYS[p.weekday]}` : ''}${withTime ? ` ${hm}` : ''}`;
+}
+
 export function formatClock(now: Date, lang: 'mn' | 'en') {
-  const locale = lang === 'mn' ? 'mn-MN' : 'en-GB';
   return {
     time: new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now),
-    date: new Intl.DateTimeFormat(locale, { timeZone: TZ, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(now),
+    date: lang === 'mn'
+      ? mnDate(now, false, true)
+      : new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(now),
   };
 }
 
@@ -48,7 +59,8 @@ export function formatDateTime(iso: string | null | undefined, lang: 'mn' | 'en'
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
-  return new Intl.DateTimeFormat(lang === 'mn' ? 'mn-MN' : 'en-GB', {
+  if (lang === 'mn') return mnDate(d, withTime);
+  return new Intl.DateTimeFormat('en-GB', {
     timeZone: TZ,
     year: 'numeric',
     month: 'short',

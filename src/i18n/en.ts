@@ -30,7 +30,7 @@ const en: Dict = {
     lastUpdate: 'Timetable last updated',
   },
   days: ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-  dept: { about: 'About', history: 'History', vision: 'Vision & Mission', programs: 'Programs', structure: 'Structure', student_life: 'Student Life', achievements: 'Achievements', contact: 'Contact', location: 'Location', staff: 'Staff' },
+  dept: { about: 'About', history: 'History', vision: 'Vision & Mission', programs: 'Programs', structure: 'Structure', student_life: 'Student Life', achievements: 'Achievements', contact: 'Contact', location: 'Location', staff: 'Staff', gallery: 'Gallery' },
   staff: { head: 'Head of Department', academic: 'Academic staff', administrative: 'Administrative staff' },
   teachers: { searchPlaceholder: 'Search by instructor name', courses: 'Courses taught', research: 'Research interests', bio: 'Biography', requestMeeting: 'Request a meeting', instructors: 'Instructors', courseList: 'Courses', emailHidden: 'Email not public', schedule: 'Teaching schedule' },
   ann: { department: 'Department', academic: 'Academic', opportunity: 'Opportunity', scholarship: 'Scholarship', internship: 'Internship', competition: 'Competition', event: 'Event', deadline: 'Deadline', admin: 'Administrative', register: 'Register', attachment: 'Attachment' },

@@ -29,7 +29,7 @@ const mn = {
     lastUpdate: 'Хуваарь сүүлд шинэчлэгдсэн',
   },
   days: ['', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба', 'Ням'],
-  dept: { about: 'Танилцуулга', history: 'Түүх', vision: 'Алсын хараа', programs: 'Хөтөлбөр', structure: 'Бүтэц', student_life: 'Оюутны амьдрал', achievements: 'Амжилт', contact: 'Холбоо барих', location: 'Байршил', staff: 'Ажилтнууд' },
+  dept: { about: 'Танилцуулга', history: 'Түүх', vision: 'Алсын хараа', programs: 'Хөтөлбөр', structure: 'Бүтэц', student_life: 'Оюутны амьдрал', achievements: 'Амжилт', contact: 'Холбоо барих', location: 'Байршил', staff: 'Ажилтнууд', gallery: 'Зургийн цомог' },
   staff: { head: 'Тэнхимийн эрхлэгч', academic: 'Багш нар', administrative: 'Захиргааны ажилтан' },
   teachers: { searchPlaceholder: 'Багшийн нэрээр хайх', courses: 'Заадаг хичээл', research: 'Судалгааны чиглэл', bio: 'Намтар', requestMeeting: 'Уулзах хүсэлт илгээх', instructors: 'Багш нар', courseList: 'Хичээлүүд', emailHidden: 'И-мэйл нийтэд нээлттэй биш', schedule: 'Хичээлийн хуваарь' },
   ann: { department: 'Тэнхим', academic: 'Сургалт', opportunity: 'Боломж', scholarship: 'Тэтгэлэг', internship: 'Дадлага', competition: 'Тэмцээн', event: 'Арга хэмжээ', deadline: 'Эцсийн хугацаа', admin: 'Захиргаа', register: 'Бүртгүүлэх', attachment: 'Хавсралт' },

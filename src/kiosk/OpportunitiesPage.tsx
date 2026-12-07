@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { CalendarClock, ClipboardList, ExternalLink, FileText, Mail, Sparkles } from 'lucide-react';
+import { CalendarClock, ChevronRight, ClipboardList, ExternalLink, FileText, Mail, Sparkles } from 'lucide-react';
 import { useLang } from '@/i18n';
 import { usePublic } from '@/data/hooks';
 import { api } from '@/data';
@@ -59,16 +59,19 @@ export default function OpportunitiesPage() {
         <Chips value={state} onChange={setState} options={[{ value: 'all', label: t('common.all') }, { value: 'open', label: t('common.openStatus') }, { value: 'closing', label: t('common.closingSoon') }, { value: 'closed', label: t('common.closed') }]} />
       </div>
       {q.isError ? <ErrorState onRetry={() => q.refetch()} /> : q.isLoading ? <Spinner /> : items.length === 0 ? <Empty text={t('common.noResults')} /> : (
-        <div className="grid grid-cols-2 gap-4">
-          {items.map((o) => (
-            <button key={o.id} onClick={() => navigate(`/opportunities/${o.id}`)} className="press rounded-[28px] bg-white p-6 text-left shadow-lg shadow-black/10">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="cyan">{t(`opp.${o.type}`)}</Badge>
-                <Badge>{t(`opp.${o.scope}`)}</Badge>
-                <Deadline o={o} />
+        <div className="overflow-hidden rounded-[28px] bg-white">
+          {items.map((o, i) => (
+            <button key={o.id} onClick={() => navigate(`/opportunities/${o.id}`)} className={`press flex w-full items-center gap-4 px-6 py-5 text-left ${i ? 'border-t border-slate-100' : ''}`}>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge tone="cyan">{t(`opp.${o.type}`)}</Badge>
+                  <Badge>{t(`opp.${o.scope}`)}</Badge>
+                  <Deadline o={o} />
+                </div>
+                <Bi row={o} field="title" as="h3" className="mt-2 text-[22px] font-semibold leading-snug text-slate-900" />
+                {o.organization && <p className="text-base text-slate-500">{o.organization}</p>}
               </div>
-              <Bi row={o} field="title" as="h3" className="mt-3 text-2xl font-semibold text-slate-900" />
-              {o.organization && <p className="text-slate-500">{o.organization}</p>}
+              <ChevronRight className="size-6 shrink-0 text-slate-400" />
             </button>
           ))}
         </div>
@@ -98,8 +101,8 @@ export function OpportunityDetailPage() {
     ['opp.eligibility', 'eligibility'], ['opp.funding', 'funding'], ['opp.requiredDocs', 'required_docs'],
   ];
   return (
-    <div className="fade-in grid grid-cols-3 gap-6">
-      <Card className="col-span-2 p-10">
+    <div className="fade-in space-y-5">
+      <Card className="rounded-[28px] p-10">
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="cyan">{t(`opp.${o.type}`)}</Badge>
           <Badge>{t(`opp.${o.scope}`)}</Badge>
@@ -121,7 +124,7 @@ export function OpportunityDetailPage() {
           {o.contact && <div className="rounded-xl bg-slate-50 p-4"><dt className="text-sm font-semibold uppercase text-slate-500">{t('opp.contact')}</dt><dd className="text-lg">{o.contact}</dd></div>}
         </dl>
       </Card>
-      <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-4">
         {file && fileUrl && (
           <Card className="p-6">
             <div className="flex items-center gap-3">

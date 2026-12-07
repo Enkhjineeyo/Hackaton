@@ -3,8 +3,11 @@
 **Ухаалаг мэдээллийн киоск ба өөрөө үйлчлэх систем** — СЭЗИС-ийн Мэдээллийн системийн менежментийн тэнхим (ISMD).
 *Smart Interactive Department Information Kiosk & Self-Service Management System — UFE Information Systems Management Department.*
 
-> ⚠️ Бүх өгөгдөл (багш, анги, хуваарь, зарлал) нь **ДЕМО** бөгөөд "(Демо)" гэж тэмдэглэгдсэн. Албан ёсны мэдээллээр админ самбараас солино.
-> All seeded data is **DEMO** data and is labelled as such.
+> **Өгөгдлийн эх сурвалж.** Багш нар (10), хичээл (7), тэнхимийн өдөрлөгүүд (6), зургийн цомог (10) болон тэнхимийн танилцуулга нь өмнөх **ISM Digital Museum** төслийн өгөгдлөөс авсан.
+> Анги танхим, хичээлийн хуваарь, зарим боломж/маягт нь **ДЕМО** бөгөөд "(Демо)/(демо)" гэж тэмдэглэгдсэн — албан ёсны мэдээллээр админ самбараас солино. Багшийн албан тушаал, и-мэйл, зураг эх өгөгдөлд байгаагүй тул хоосон үлдээсэн (зохиож оруулаагүй).
+> Instructors, courses, events, gallery and department texts come from the ISM Digital Museum project; classrooms and the timetable are labelled demo data.
+
+Киоскийн дэлгэц **босоо (1080×1920)** загвартай. Хэвтээ дэлгэц дээр нээхэд голдоо босоо багана хэлбэрээр харагдана.
 
 ---
 
@@ -80,6 +83,14 @@ npm run dev          # http://localhost:5173  (kiosk)   http://localhost:5173/ad
 > Service-role түлхүүрийг **хэзээ ч** `VITE_` угтвартай болгож frontend-д оруулахгүй. Edge Function дотор автоматаар байдаг.
 
 ### 3.2 Supabase
+
+**Хамгийн хялбар арга (CLI шаардлагагүй):** шинэ, хоосон Supabase project үүсгээд
+**SQL Editor → New query** дээр [`supabase/setup.sql`](supabase/setup.sql) файлын бүх агуулгыг хуулж **Run** дарна.
+Энэ нь хүснэгт, RLS, storage bucket болон бүх өгөгдлийг нэг дор үүсгэнэ. Дараа нь Project Settings → API-аас
+`Project URL`, `anon public` түлхүүрийг `.env` (эсвэл Vercel env)-д `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` болгон хийнэ.
+(`setup.sql`-г `npm run seed:sql` дахин үүсгэдэг; `npm run check:db` хоосон өгөгдлийн сан дээр ажиллаж байгааг шалгадаг.)
+
+CLI-аар:
 ```bash
 npm i -g supabase
 supabase login

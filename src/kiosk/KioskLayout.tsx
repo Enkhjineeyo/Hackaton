@@ -86,34 +86,38 @@ function Shell() {
 
   const navBtn = 'press glass flex h-16 items-center gap-3 rounded-full px-7 text-xl font-semibold text-white';
   return (
-    <div className="kiosk kiosk-bg flex h-full min-h-screen flex-col">
+    <div className="kiosk kiosk-bg min-h-screen">
+    {/* Portrait kiosk column (1080 px wide). On a landscape monitor it stays centred as a vertical screen. */}
+    <div className="relative mx-auto flex min-h-screen w-full max-w-[1080px] flex-col">
       {isDevMode && <div className="bg-amber-400/95 py-1 text-center text-sm font-semibold text-amber-950">{t('app.devMode')}</div>}
-      <header className="flex items-center justify-between gap-6 px-10 pb-2 pt-7">
-        <button onClick={resetSession} className="text-left">
-          <Logo />
-        </button>
-        <div className="flex items-center gap-5">
-          {!online && (
-            <div className="flex items-center gap-2 rounded-full bg-red-500/90 px-4 py-2 text-base font-semibold">
-              <WifiOff className="size-5" /> {t('common.offline')}
-            </div>
-          )}
-          {online && <Wifi className="size-6 text-white/50" aria-label={t('common.online')} />}
-          <div className="text-right leading-none">
-            <div className="text-[44px] font-light tabular-nums tracking-tight">{clock.time}</div>
-            <div className="mt-1 text-[15px] font-medium capitalize text-white/60">{clock.date}</div>
-          </div>
+      <header className="px-10 pt-8">
+        <div className="flex items-center justify-between gap-6">
+          <button onClick={resetSession} className="text-left">
+            <Logo />
+          </button>
           <LangSwitch />
+        </div>
+        <div className="mt-7 flex items-end justify-between border-y border-white/15 py-5">
+          <div className="leading-none">
+            <div className="text-[88px] font-extralight tabular-nums tracking-tight">{clock.time}</div>
+          </div>
+          <div className="pb-2 text-right">
+            <div className="text-2xl font-medium capitalize text-white/85">{clock.date}</div>
+            <div className="mt-2 flex items-center justify-end gap-2 text-base text-white/50">
+              {online ? <Wifi className="size-5" /> : <WifiOff className="size-5 text-red-300" />}
+              {online ? t('common.online') : t('common.offline')}
+            </div>
+          </div>
         </div>
       </header>
 
       {!online && <div className="mx-10 mt-3 rounded-2xl bg-red-500/90 py-3 text-center text-lg font-semibold">{t('common.networkError')}</div>}
 
-      <main key={sessionKey} className="flex-1 overflow-y-auto px-10 py-6 pb-36">
+      <main key={sessionKey} className="flex-1 px-10 py-7 pb-40">
         <Outlet />
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 px-10 pb-6 pt-3">
+      <nav className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[1080px] -translate-x-1/2 items-center justify-between gap-4 border-t border-white/15 bg-[#0b2a5c]/90 px-10 pb-7 pt-5 backdrop-blur-xl">
         <div className="flex gap-3">
           <button className={cn(navBtn, atHome && 'opacity-60')} onClick={() => navigate('/')}>
             <Home className="size-6" /> {t('common.home')}
@@ -147,6 +151,7 @@ function Shell() {
       )}
       <OnScreenKeyboard />
     </div>
+    </div>
   );
 }
 
@@ -160,7 +165,7 @@ export default function KioskLayout() {
 
 export function PageTitle({ icon, title, subtitle, right }: { icon?: React.ReactNode; title: string; subtitle?: string; right?: React.ReactNode }) {
   return (
-    <div className="mb-7 flex items-center justify-between gap-4">
+    <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
       <div className="flex items-center gap-5">
         {icon && <div className="glass-strong grid size-16 place-items-center rounded-2xl text-white">{icon}</div>}
         <div>
