@@ -1,0 +1,8 @@
+# Minimal Supabase CLI config (run `supabase init` to generate the full file if needed)
+project_id = "ismd-connect"
+
+[functions.submit-request]
+verify_jwt = false   # public kiosk endpoint (anon); protected by server-side validation + rate limiting
+
+[functions.admin-email]
+verify_jwt = true
